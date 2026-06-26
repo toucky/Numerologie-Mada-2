@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMERO MADA - Numérologie & Développement Personnel</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ==========================================
+           1. VARIABLES ET THEMES (DESIGN SYSTEM)
+           ========================================== */
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary-color: #ec4899;
+            --background: #f8fafc;
+            --surface: rgba(255, 255, 255, 0.85);
+            --surface-solid: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(226, 232, 240, 0.8);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --transition-speed: 0.3s;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            --font-size-base: 16px;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #818cf8;
+            --primary-hover: #6366f1;
+            --secondary-color: #f472b6;
+            --background: #0f172a;
+            --surface: rgba(30, 41, 59, 0.75);
+            --surface-solid: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(51, 65, 85, 0.5);
+        }
+
+        /* Styles de police personnalisés */
+        [data-font="serif"] {
+            --font-family: 'Georgia', Cambria, "Times New Roman", Times, serif;
+        }
+        [data-font="mono"] {
+            --font-family: 'Fira Code', 'Courier New', Courier, monospace;
+        }
+
+        /* Taille de texte dynamique */
+        [data-size="small"] { --font-size-base: 14px; }
+        [data-size="large"] { --font-size-base: 18px; }
+
+        /* ==========================================
+           2. STYLES GENERAUX ET RE-INITIALISATION
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* ==========================================
+           3. BANDEAU D'AVERTISSEMENT REGLEMENTAIRE
+           ========================================== */
+        .disclaimer-banner {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #78350f;
+            padding: 12px 24px;
+            font-size: 0.85rem;
+            text-align: center;
+            border-bottom: 1px solid #fcd34d;
+            font-weight: 500;
+        }
+        [data-theme="dark"] .disclaimer-banner {
+            background: linear-gradient(135deg, #78350f, #451a03);
+            color: #fef3c7;
+            border-bottom: 1px solid #78350f;
+        }
+
+        /* ==========================================
+           4. STRUCTURE DE NAVIGATION ET EN-TETE
+           ========================================== */
+        header {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary-color);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Boutons d'action */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .btn-icon {
+            padding: 10px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+        }
+        .btn-icon:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* ==========================================
+           5. CONTENEURS DE VUE ET ANIMATIONS
+           ========================================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            min-height: calc(100vh - 140px);
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           6. ACCUEIL (HERO SECTION)
+           ========================================== */
+        .hero {
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .main-menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .menu-card svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            fill: var(--primary-color);
+        }
+
+        .menu-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* ==========================================
+           7. FORMULAIRE D'ANALYSE
+           ========================================== */
+        .card-container {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background-color: var(--surface-solid);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: border-color var(--transition-speed);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .avatar-upload-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--border);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 2px dashed var(--text-muted);
+            overflow: hidden;
+        }
+
+        /* ==========================================
+           8. ESPACE DE RESULTATS & RAPPORT NUMEROLOGIQUE
+           ========================================== */
+        .report-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .report-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--primary-color);
+            border: 4px solid var(--surface-solid);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .report-meta h2 {
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+
+        .report-meta p {
+            color: var(--text-muted);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Onglets d'analyse */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-speed);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Nombres clés (Grille de synthèse) */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .number-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .number-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+        }
+
+        .num-card-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .num-card-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .num-card-formula {
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .num-card-summary {
+            font-size: 0.95rem;
+        }
+
+        /* Énergie & Profil Thématique */
+        .energies-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .energies-section, .form-row {
+                grid-template-columns: 1fr;
+            }
+            .report-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .energy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .energy-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .energy-bar-container {
+            margin-bottom: 12px;
+        }
+
+        .energy-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .energy-track {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        /* Grille Pythagoricienne et Analyse de Fréquence */
+        .pythagorean-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 320px;
+            margin: 24px auto;
+        }
+
+        .grid-cell {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-solid);
+            font-weight: bold;
+            transition: all var(--transition-speed);
+        }
+
+        .grid-cell-active {
+            border-color: var(--primary-color);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+
+        .grid-cell-number {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .grid-cell-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Chronologie / Timeline de 0 à 100 ans */
+        .timeline-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            background: var(--surface);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-age {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 60px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-details h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-details p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Graphiques SVG */
+        .chart-svg {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: var(--surface-solid);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            animation: modalSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--surface-solid);
+            z-index: 10;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* ==========================================
+           9. HISTORIQUE, RECHERCHE, FAVORIS
+           ========================================== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .history-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .fav-star {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            cursor: pointer;
+            fill: none;
+            stroke: var(--text-muted);
+            width: 24px;
+            height: 24px;
+            transition: all var(--transition-speed);
+        }
+
+        .fav-star.active {
+            fill: #f59e0b;
+            stroke: #f59e0b;
+        }
+
+        /* ==========================================
+           10. PARAMETRES ET ZONE "A PROPOS"
+           ========================================== */
+        .settings-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .settings-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+        }
+
+        /* Widget de Chance et d'Harmonie */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.08));
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media(max-width: 768px) {
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+
+        /* Toast system */
+        .toast-notification {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body data-theme="light" data-font="sans" data-size="medium">
+
+    <!-- Bandeau de Responsabilité / Disclaimer -->
+    <div class="disclaimer-banner" id="disclaimer-text">
+        Les résultats de cette application sont issus de la numérologie, une pratique ésotérique utilisée à des fins de réflexion personnelle et de divertissement. Ils ne sont pas scientifiquement validés et ne doivent pas être interprétés comme des prédictions certaines ni remplacer un avis médical, psychologique, juridique ou financier.
+    </div>
+
+    <!-- En-tête global -->
+    <header>
+        <div class="logo-container" onclick="showView('home-view')">
+            <!-- Icône SVG Numéro Mada -->
+            <svg class="logo-svg" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span class="brand-name">NUMERO MADA</span>
+        </div>
+        <div class="nav-controls">
+            <!-- Sélecteur de Langues -->
+            <select id="lang-select" class="form-control" style="width: auto; padding: 6px 12px;" onchange="changeLanguage(this.value)">
+                <option value="fr">🇫🇷 FR</option>
+                <option value="mg">🇲🇬 MG</option>
+            </select>
+            <!-- Bouton Thème Rapide -->
+            <button class="btn-icon" onclick="toggleTheme()" id="theme-toggle-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteneur principal de l'application -->
+    <main>
+
+        <!-- 1. VUE ACCUEIL -->
+        <section id="home-view" class="view-section active">
+            <div class="hero">
+                <h1 class="brand-name" style="font-size: 3.5rem;">NUMERO MADA</h1>
+                <p id="hero-subtitle">Découvrez votre profil numérologique complet en un instant.</p>
+                <div class="main-menu-grid">
+                    <div class="menu-card" onclick="showView('form-view')">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                        <h3 id="menu-new-analysis">Nouvelle Analyse</h3>
+                    </div>
+                    <!-- Menu Entreprise / Projet -->
+                    <div class="menu-card" onclick="showView('business-view')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        <h3 id="menu-business-title">Projet & Entreprise</h3>
+                    </div>
+                    <div class="menu-card" onclick="showView('history-view')">
+                        <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.53.85-1.39-3.63-2.16V8h-1.5z"/></svg>
+                        <h3 id="menu-history">Historique & Favoris</h3>
+                    </div>
+                    <div class="menu-card" onclick="showView('settings-view')">
+                        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                        <h3 id="menu-settings">Paramètres</h3>
+                    </div>
+                    <div class="menu-card" onclick="showView('about-view')">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <h3 id="menu-about">À Propos</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. VUE FORMULAIRE -->
+        <section id="form-view" class="view-section">
+            <div class="card-container">
+                <h2 id="form-title" style="margin-bottom: 24px; font-weight: 800;">Commencer une analyse</h2>
+                <form id="numerology-form" onsubmit="handleFormSubmit(event)">
+                    
+                    <!-- Sélection et prévisualisation d'Avatar (Facultatif) -->
+                    <div class="avatar-upload-container">
+                        <div class="avatar-preview" id="avatar-preview-box">?</div>
+                        <div>
+                            <label id="form-avatar-label" style="font-weight: 600; margin-bottom: 4px; display: block;">Image de profil (Facultatif)</label>
+                            <input type="file" id="form-avatar" accept="image/*" class="form-control" style="border: none; padding: 0;" onchange="previewAvatar(event)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-name" id="label-name">Nom complet (Prénoms & Nom de naissance)</label>
+                        <input type="text" id="form-name" class="form-control" placeholder="Ex: Jean Luc Rakotomalala" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-dob" id="label-dob">Date de naissance</label>
+                            <input type="date" id="form-dob" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-gender" id="label-gender">Genre / Sexe (Facultatif)</label>
+                            <select id="form-gender" class="form-control">
+                                <option value="" id="opt-select">Sélectionner</option>
+                                <option value="F" id="opt-female">Féminin</option>
+                                <option value="M" id="opt-male">Masculin</option>
+                                <option value="O" id="opt-other">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-pob" id="label-pob">Lieu de naissance (Facultatif)</label>
+                        <input type="text" id="form-pob" class="form-control" placeholder="Ex: Antananarivo">
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 32px;">
+                        <button type="button" class="btn btn-secondary" onclick="showView('home-view')" id="btn-back">Retour</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 1;" id="btn-analyze">Analyser mon profil</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. VUE DE RAPPORT COMPLET -->
+        <section id="report-view" class="view-section">
+            <div class="report-header">
+                <div class="report-avatar" id="report-avatar-display">N</div>
+                <div class="report-meta">
+                    <h2 id="report-username">Utilisateur</h2>
+                    <p id="report-user-details">Né le 01/01/1990 à Antananarivo</p>
+                </div>
+            </div>
+
+            <!-- Barre d'action d'export et partage -->
+            <div class="action-bar">
+                <div class="action-group">
+                    <button class="btn btn-secondary" onclick="exportReport('txt')" id="btn-exp-txt">TXT</button>
+                    <button class="btn btn-secondary" onclick="exportReport('json')">JSON</button>
+                    <button class="btn btn-secondary" onclick="exportReport('html')">HTML File</button>
+                    <button class="btn btn-primary" onclick="window.print()" id="btn-print">Imprimer / PDF</button>
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-secondary" id="btn-share-copy" onclick="shareReport('copy')">Copier le rapport</button>
+                    <button class="btn btn-secondary" style="background-color: #25d366; color: white;" onclick="shareReport('wa')">WhatsApp</button>
+                </div>
+            </div>
+
+            <!-- Onglets de Navigation de l'Analyse -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab-numbers')" id="tab-title-numbers">Chiffres Clés</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-energies')" id="tab-title-energies">Énergies & Forces</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-pythagore')" id="tab-title-pythagore">Grille d'Expression</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-periods-chance')" id="tab-title-periods">Chance & Cadeaux</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-timeline')" id="tab-title-timeline">Chronologie (0-100 ans)</button>
+            </div>
+
+            <!-- TAB 1 : CHIFFRES CLES -->
+            <div id="tab-numbers" class="tab-pane active">
+                <div class="highlight-box" id="harmony-box-container">
+                    <!-- Score d'harmonie calculé sur base de la table des accords -->
+                </div>
+                <div class="numbers-grid" id="main-numbers-container">
+                    <!-- Généré dynamiquement en JS -->
+                </div>
+            </div>
+
+            <!-- TAB 2 : ENERGIES, TEMPERAMENTS ET CONSEILS DE SANTE -->
+            <div id="tab-energies" class="tab-pane">
+                <div class="energies-section">
+                    <div class="energy-card">
+                        <h3 class="energy-title" id="title-energy-balance">Équilibre Énergétique</h3>
+                        <div id="theme-energies-list"></div>
+                    </div>
+                    <div class="energy-card">
+                        <h3 class="energy-title" id="title-energy-charts">Intensité Numérique</h3>
+                        <div id="svg-chart-container"></div>
+                    </div>
+                </div>
+
+                <!-- Analyse du Tempérament de Santé -->
+                <div class="energy-card" style="margin-bottom: 24px;">
+                    <h3 id="title-health-temperament" style="margin-bottom: 16px;">🩸 Constitution Physique & Tempérament de Santé</h3>
+                    <div id="health-temperament-content" style="font-size: 1.05rem; line-height: 1.8;">
+                        <!-- Tempérament : Bilieux, Nerveux, Sanguin ou Lymphatique -->
+                    </div>
+                </div>
+
+                <div class="energy-card" style="margin-bottom: 32px;">
+                    <h3 id="title-spiritual-guidance" style="margin-bottom: 16px;">Mission de Vie, Forces & Conseils</h3>
+                    <div id="spiritual-advice-content" style="font-size: 1.05rem; line-height: 1.8;">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3 : GRILLE D'EXPRESSION DE PYTHAGORE -->
+            <div id="tab-pythagore" class="tab-pane">
+                <div class="energy-card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                    <h3 id="title-pyth-grid" style="margin-bottom: 12px;">Grille d'Expression Pythagoricienne</h3>
+                    <p id="desc-pyth-grid" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Cette grille illustre la présence et la fréquence des nombres de 1 à 9 calculés à partir de votre nom et de votre date de naissance.</p>
+                    
+                    <div class="pythagorean-grid" id="pythagorean-grid-box">
+                        <!-- Généré de façon dynamique -->
+                    </div>
+
+                    <div id="pythagorean-interpretation" style="text-align: left; margin-top: 24px;">
+                        <!-- Interprétation dynamique -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4 : PERIODES DE CHANCE ET GUIDE DES CADEAUX -->
+            <div id="tab-periods-chance" class="tab-pane">
+                <div class="grid-2col">
+                    <div class="energy-card">
+                        <h3 class="energy-title" id="title-lucky-periods">🍀 Vos Périodes & Jours de Chance</h3>
+                        <div id="lucky-periods-content" style="line-height: 1.8;">
+                            <!-- Calculé dynamiquement sur l'année et les mois personnels -->
+                        </div>
+                    </div>
+                    <div class="energy-card">
+                        <h3 class="energy-title" id="title-gift-guide">🎁 Guide des Cadeaux Personnalisé</h3>
+                        <div id="gift-guide-content" style="line-height: 1.8;">
+                            <!-- Suggestions d'idées de cadeaux basées sur le profil de l'utilisateur -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5 : CHRONOLOGIE INTERACTIVE AVEC LES 4 REALISATIONS MAJEURES -->
+            <div id="tab-timeline" class="tab-pane">
+                <div class="energy-card">
+                    <h3 id="title-major-realisations" style="margin-bottom: 16px;">⏳ Les 4 Grandes Réalisations de votre Vie</h3>
+                    <div class="grid-2col" id="realisations-milestones-container" style="margin-bottom: 24px;">
+                        <!-- 4 blocs pour Caractère, Engagement, Maîtrise, Bilan -->
+                    </div>
+
+                    <h3 id="title-timeline" style="margin-bottom: 12px;">Chronologie de votre Chemin de Vie (0 à 100 ans)</h3>
+                    <p id="desc-timeline" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Explorez la vibration énergétique de chaque année de votre existence.</p>
+                    
+                    <div class="timeline-container" id="timeline-scroll-container">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px; text-align: center;">
+                <button class="btn btn-secondary" onclick="showView('home-view')" id="btn-return-home">Retour à l'accueil</button>
+            </div>
+        </section>
+
+        <!-- 4. VUE ANALYSE DE PROJET / ENTREPRISE -->
+        <section id="business-view" class="view-section">
+            <div class="card-container">
+                <h2 id="business-form-title" style="margin-bottom: 12px; font-weight: 800;">Analyse de Projet / Entreprise</h2>
+                <p id="business-form-desc" style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
+                    Analysez la viabilité vibratoire d'un nom commercial, d'un produit, d'un titre de livre, ou d'une future société en calculant son idéal, son concret et son chemin d'entreprise.
+                </p>
+                <form id="business-form" onsubmit="handleBusinessSubmit(event)">
+                    <div class="form-group">
+                        <label for="biz-name" id="label-biz-name">Nom commercial ou Titre du Projet</label>
+                        <input type="text" id="biz-name" class="form-control" placeholder="Ex: Numero Mada Corp" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="biz-dob" id="label-biz-dob">Date de lancement envisagée (ou date de sortie)</label>
+                        <input type="date" id="biz-dob" class="form-control" required>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 32px;">
+                        <button type="button" class="btn btn-secondary" onclick="showView('home-view')" id="btn-biz-back">Retour</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 1;" id="btn-biz-analyze">Analyser le Projet</button>
+                    </div>
+                </form>
+
+                <!-- Zone d'affichage des résultats du Projet -->
+                <div id="business-results" style="margin-top: 32px; display: none;">
+                    <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 16px;" id="title-biz-report">Résultats du Projet</h3>
+                    <div class="numbers-grid" id="biz-numbers-container">
+                        <!-- Génération JS dynamique -->
+                    </div>
+                    <div class="energy-card" style="background: var(--surface-solid); padding: 18px;">
+                        <h4 style="font-weight: bold; margin-bottom: 8px;" id="title-biz-eval">Évaluation Globale</h4>
+                        <p id="biz-evaluation-text" style="line-height: 1.6;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VUE HISTORIQUE -->
+        <section id="history-view" class="view-section">
+            <h2 id="history-title" style="margin-bottom: 12px; font-weight: 800;">Historique des analyses</h2>
+            <div class="action-bar" style="margin-bottom: 24px;">
+                <input type="text" id="history-search" class="form-control" placeholder="Rechercher par nom..." oninput="renderHistoryList()" style="max-width: 300px;">
+                <button class="btn btn-secondary" onclick="clearAllHistory()" id="btn-clear-history" style="background-color: #ef4444; color: white; border: none;">Tout effacer</button>
+            </div>
+            <div class="history-grid" id="history-records-grid">
+                <!-- Chargé depuis safeStorage -->
+            </div>
+            <div style="margin-top: 32px; text-align: center;">
+                <button class="btn btn-secondary" onclick="showView('home-view')" id="btn-history-back">Retour</button>
+            </div>
+        </section>
+
+        <!-- 6. VUE PARAMETRES -->
+        <section id="settings-view" class="view-section">
+            <div class="settings-section">
+                <h2 id="settings-title" style="margin-bottom: 24px; font-weight: 800;">Paramètres de l'application</h2>
+
+                <!-- Langue -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4 id="set-lang">Langue</h4>
+                        <p id="set-lang-desc">Sélectionner la langue de l'interface.</p>
+                    </div>
+                    <select id="settings-lang-select" class="form-control" style="width: auto;" onchange="changeLanguage(this.value)">
+                        <option value="fr">Français</option>
+                        <option value="mg">Malagasy</option>
+                    </select>
+                </div>
+
+                <!-- Mode Sifflet (Thème) -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4 id="set-theme">Thème</h4>
+                        <p id="set-theme-desc">Basculer entre le mode clair et le mode sombre.</p>
+                    </div>
+                    <select id="settings-theme-select" class="form-control" style="width: auto;" onchange="setTheme(this.value)">
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+                    </select>
+                </div>
+
+                <!-- Style de police -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4 id="set-font">Police de caractère</h4>
+                        <p id="set-font-desc">Changer la police pour le confort visuel.</p>
+                    </div>
+                    <select id="settings-font-select" class="form-control" style="width: auto;" onchange="setFont(this.value)">
+                        <option value="sans">Sans-Serif (Moderne)</option>
+                        <option value="serif">Serif (Classique)</option>
+                        <option value="mono">Monospace (Épuré)</option>
+                    </select>
+                </div>
+
+                <!-- Taille des polices -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4 id="set-size">Taille du texte</h4>
+                        <p id="set-size-desc">Ajuster la taille de lecture de l'application.</p>
+                    </div>
+                    <select id="settings-size-select" class="form-control" style="width: auto;" onchange="setTextSize(this.value)">
+                        <option value="small">Petite</option>
+                        <option value="medium">Moyenne</option>
+                        <option value="large">Grande</option>
+                    </select>
+                </div>
+
+                <!-- Réinitialisation globale -->
+                <div class="settings-row">
+                    <div class="settings-info">
+                        <h4 id="set-reset" style="color: #ef4444;">Réinitialiser les données</h4>
+                        <p id="set-reset-desc">Supprime les paramètres enregistrés et l'historique.</p>
+                    </div>
+                    <button class="btn" style="background-color: #ef4444; color: white;" onclick="resetAppSettings()" id="btn-reset-app">Réinitialiser</button>
+                </div>
+
+                <div style="margin-top: 32px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="showView('home-view')" id="btn-settings-back">Retour</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. VUE A PROPOS -->
+        <section id="about-view" class="view-section">
+            <div class="about-text">
+                <svg class="logo-svg" viewBox="0 0 24 24" style="width: 80px; height: 80px; margin-bottom: 24px; margin-left: auto; margin-right: auto;">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 8px;">NUMERO MADA</h2>
+                <p style="font-weight: bold; color: var(--primary-color); margin-bottom: 24px;" id="about-version">Version 1.1.0 - Premium & Hors Ligne</p>
+                <p id="about-desc1" style="margin-bottom: 16px;">NUMERO MADA est une application d'analyse numérologique haut de gamme basée sur la méthode pythagoricienne. Conçue pour fonctionner sans aucune connexion Internet, elle vous offre une analyse complète de votre thème à des fins de développement personnel, d'étude professionnelle, de bilan de santé et de divertissement.</p>
+                <p id="about-desc2" style="margin-bottom: 32px;">Toutes vos données restent stockées localement sur votre téléphone ou ordinateur pour un respect total de votre vie privée.</p>
+                
+                <h4 id="about-legal-title" style="margin-bottom: 8px; font-weight: bold;">Informations légales & Avertissement</h4>
+                <p id="about-legal-text" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; max-width: 600px; margin: 0 auto 32px;">Cette application exploite des interprétations ancestrales issues de la numérologie traditionnelle. Les informations fournies ne constituent en aucun cas des avis professionnels de santé physique, mentale ou financière. L'utilisateur en fait usage à des fins personnelles et ludiques.</p>
+
+                <button class="btn btn-secondary" onclick="showView('home-view')" id="btn-about-back">Retour à l'accueil</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. MODAL D'ANALYSE ET SIGNIFICATION RALLONGEE -->
+    <div class="modal" id="details-modal" onclick="closeModalOnOuter(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" style="font-weight: 800;">Titre du Nombre</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Contenu de l'analyse détaillée d'un chiffre clé -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. MODAL DE CONFIRMATION PERSONNALISÉ (Remplacement de confirm) -->
+    <div id="confirm-modal" class="modal" style="display: none; align-items: center; justify-content: center; z-index: 999;">
+        <div class="modal-content" style="max-width: 450px; padding: 24px;">
+            <div class="modal-header" style="padding: 0 0 16px 0; border-bottom: 1px solid var(--border);">
+                <h3 id="confirm-modal-title" style="font-weight: 800; font-size: 1.25rem;">Confirmation</h3>
+            </div>
+            <div class="modal-body" style="padding: 16px 0 24px 0;">
+                <p id="confirm-modal-text" style="font-size: 1.05rem; color: var(--text-main);">Veuillez confirmer cette action.</p>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeConfirmModal(false)" id="confirm-cancel-btn">Annuler</button>
+                <button class="btn" style="background-color: #ef4444; color: white;" onclick="closeConfirmModal(true)" id="confirm-ok-btn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. NOTIFICATION TOAST PERSONNALISÉE (Remplacement d'alert) -->
+    <div id="custom-toast" class="toast-notification" style="display: none; position: fixed; bottom: 24px; right: 24px; background: var(--surface-solid); border: 1px solid var(--primary-color); border-radius: var(--radius-sm); padding: 16px 24px; box-shadow: var(--shadow-lg); z-index: 1000; max-width: 350px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span id="toast-icon" style="font-size: 1.25rem;">✨</span>
+            <span id="toast-msg" style="font-weight: 600; color: var(--text-main);">Message</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 NUMERO MADA. Madagascar.</p>
+    </footer>
+
+    <!-- =========================================================================
+         11. BASE DE TRADUCTION BILINGUE (FRANCAIS / MALAGASY)
+         ========================================================================= -->
+    <script>
+        const translations = {
+            fr: {
+                disclaimer: "Les résultats de cette application sont issus de la numérologie, une pratique ésotérique utilisée à des fins de réflexion personnelle et de divertissement. Ils ne sont pas scientifiquement validés et ne doivent pas être interprétés comme des prédictions certaines ni remplacer un avis médical, psychologique, juridique ou financier.",
+                heroSubtitle: "Découvrez votre profil numérologique complet.",
+                menuNew: "Nouvelle Analyse",
+                menuHist: "Historique & Favoris",
+                menuSet: "Paramètres",
+                menuAbt: "À Propos",
+                formTitle: "Commencer une analyse",
+                labelName: "Nom complet (Prénoms & Nom de naissance)",
+                labelDob: "Date de naissance",
+                labelGender: "Genre / Sexe (Facultatif)",
+                labelPob: "Lieu de naissance (Facultatif)",
+                optSelect: "Sélectionner",
+                optFemale: "Féminin",
+                optMale: "Masculin",
+                optOther: "Autre",
+                btnBack: "Retour",
+                btnAnalyze: "Analyser mon profil",
+                tabNumbers: "Chiffres Clés",
+                tabEnergies: "Énergies & Forces",
+                tabPythagore: "Grille d'Expression",
+                tabTimeline: "Chronologie (0-100 ans)",
+                energyBalance: "Équilibre Énergétique",
+                energyCharts: "Intensité Numérique",
+                spiritualGuidance: "Mission de Vie, Forces & Conseils",
+                pythGrid: "Grille d'Expression Pythagoricienne",
+                pythGridDesc: "Cette grille illustre la présence et la fréquence des nombres de 1 à 9 calculés à partir de votre nom et de votre date de naissance.",
+                timelineTitle: "Chronologie de votre Chemin de Vie (0 à 100 ans)",
+                timelineDesc: "Explorez la vibration énergétique de chaque année de votre existence.",
+                btnReturnHome: "Retour à l'accueil",
+                historyTitle: "Historique des analyses",
+                historySearch: "Rechercher par nom...",
+                btnClear: "Tout effacer",
+                settingsTitle: "Paramètres de l'application",
+                setLang: "Langue",
+                setLangDesc: "Sélectionner la langue de l'interface.",
+                setTheme: "Thème",
+                setThemeDesc: "Basculer entre le mode clair et le mode sombre.",
+                setFont: "Police de caractère",
+                setFontDesc: "Changer la police pour le confort visuel.",
+                setSize: "Taille du texte",
+                setSizeDesc: "Ajuster la taille de lecture de l'application.",
+                setReset: "Réinitialiser les données",
+                setResetDesc: "Supprime les paramètres enregistrés et l'historique.",
+                aboutDesc1: "NUMERO MADA est une application d'analyse numérologique haut de gamme basée sur la méthode pythagoricienne. Conçue spécialement pour fonctionner sans aucune connexion Internet, elle vous offre une analyse complète de votre thème numérologique à des fins de développement personnel, d'analyse professionnelle et de divertissement.",
+                aboutDesc2: "Toutes vos données restent stockées localement sur votre téléphone ou ordinateur pour un respect total de votre vie privée.",
+                aboutLegalTitle: "Informations légales & Avertissement",
+                aboutLegalText: "Cette application exploite des interprétations ancestrales issues de la numérologie traditionnelle. Les informations fournies ne constituent en aucun cas des avis professionnels de santé physique, mentale ou financière. L'utilisateur en fait usage à des fins personnelles et ludiques.",
+                years: "ans",
+                bornAt: "Né(e) le {dob} à {pob}",
+                btnExportTxt: "Export TXT",
+                btnPrint: "Imprimer / PDF",
+                btnShareCopy: "Copier le rapport",
+                strength: "Forces",
+                weakness: "Faiblesses",
+                talents: "Talents",
+                challenges: "Défis",
+                loveLife: "Vie sentimentale & Famille",
+                workBusiness: "Travail & Business",
+                spiritualDev: "Développement Personnel & Spiritualité",
+                quote: "Citation Inspirante",
+                detailBtn: "Voir l'analyse détaillée",
+                personalYear: "Année Personnelle",
+                universalYear: "Année Universelle",
+                emptyHistory: "Aucun profil enregistré dans l'historique.",
+                menuBusiness: "Projet & Entreprise",
+                businessFormTitle: "Analyse de Projet / Entreprise",
+                labelBizName: "Nom commercial ou Titre du Projet",
+                labelBizDob: "Date de lancement envisagée (ou date de sortie)",
+                btnBizAnalyze: "Analyser le Projet",
+                titleBizReport: "Résultats d'Analyse de l'Entreprise",
+                tabPeriods: "Chance & Cadeaux",
+                titleLuckyPeriods: "🍀 Périodes de Chance & Astro-Cycles",
+                titleGiftGuide: "🎁 Guide de Cadeaux Personnalisé",
+                harmonyTitle: "Score de Concordance Vibratoire",
+                tempTitle: "Tempérament de Santé constitutionnel",
+                realTitle: "Grandes Réalisations de Vie"
+            },
+            mg: {
+                disclaimer: "Ny valin'ity fampiharana ity dia avy amin'ny numerology, fomba fanao mahazatra ampiasaina amin'ny fisaintsainana manokana sy fialamboly. Tsy voamarina ara-tsiansa izany ary tsy tokony horaisina ho toy ny faminaniana marina na hisolo toerana ny torohevitry ny dokotera, psikolojika, lalàna na ara-bola.",
+                heroSubtitle: "Hamarino ny mombamomba anao ara-tarehimarika feno.",
+                menuNew: "Famakafakana Vaovao",
+                menuHist: "Tantaran'ny Fikarohana",
+                menuSet: "Fikirana",
+                menuAbt: "Momba ny Fampiharana",
+                formTitle: "Atomboy ny famakafakana",
+                labelName: "Anarana feno (Anarana & Fanampiny tamin'ny fahaterahana)",
+                labelDob: "Andro nahaterahana",
+                labelGender: "Lahy/Vavy (Tsy voatery)",
+                labelPob: "Toerana nahaterahana (Tsy voatery)",
+                optSelect: "Safidio",
+                optFemale: "Vehivavy",
+                optMale: "Lehilahy",
+                optOther: "Hafa",
+                btnBack: "Miverina",
+                btnAnalyze: "Fakafakao ny momba ahy",
+                tabNumbers: "Tarehimarika Fototra",
+                tabEnergies: "Angovo & Hery",
+                tabPythagore: "Sari-tsoratry ny Pythagore",
+                tabTimeline: "Zotram-piainana (0-100 taona)",
+                energyBalance: "Fandanjalanjana Angovo",
+                energyCharts: "Hery sy Hakitroka",
+                spiritualGuidance: "Iraka, Hery & Torohevitra sarobidy",
+                pythGrid: "Tabilao fanehoana an'i Pythagore",
+                pythGridDesc: "Ity tabilao ity dia mampiseho ny fisiana sy ny fiverimberenan'ny tarehimarika 1 ka hatramin'ny 9 kajiana avy amin'ny anaranao sy ny daty nahaterahanao.",
+                timelineTitle: "Tantaram-piainan'ny Lalan-tsainao (0 ka hatramin'ny 100 taona)",
+                timelineDesc: "Zahao ny hovitrovitry ny angovo isan-taona amin'ny fiainanao.",
+                btnReturnHome: "Miverina any amin'ny fandraisana",
+                historyTitle: "Tantaran'ny famakafakana",
+                historySearch: "Mitady anarana...",
+                btnClear: "Fafao daholo",
+                settingsTitle: "Fikirana ny Fampiharana",
+                setLang: "Teny hampiasaina",
+                setLangDesc: "Safidio ny teny ho an'ny fampiharana.",
+                setTheme: "Loko/Endrika",
+                setThemeDesc: "Hanova ny endrika (Mazava na Maizina).",
+                setFont: "Karazan-tsoratra",
+                setFontDesc: "Hanova ny endriky ny soratra ho an'ny maso.",
+                setSize: "Haben'ny soratra",
+                setSizeDesc: "Hanitsy ny haben'ny soratra ho mora vakina.",
+                setReset: "Hamafa ny angona rehetra",
+                setResetDesc: "Mamafa ny firaketana sy ny tantara rehetra.",
+                aboutDesc1: "NUMERO MADA dia fampiharana famakafakana ara-tarehimarika avo lenta mifototra amin'ny fomba Pythagora. Natao manokana handeha tsy misy internet izy ity mba hanomezana anao fahalalana feno momba ny fiainanao, fitantanana asa, fahasalamana ary fampandrosoana ny tenanao.",
+                aboutDesc2: "Ny angon-drakitra rehetra dia voatahiry ato amin'ny findainao na ny solosainao ihany mba ho fiarovana tanteraka ny tsiambaratelonao.",
+                aboutLegalTitle: "Mombamomba ny lalàna & Fampitandremana",
+                aboutLegalText: "Ity fampiharana ity dia mampiasa hevitra nentim-paharazana momba ny numerology. Ny vaovao omena dia tsy torohevitra ara-pahasalamana, ara-tsaina na ara-bola velively. Ny mpampiasa dia mampiasa izany ho an'ny tenany manokana sy ho fialamboly ihany.",
+                years: "taona",
+                bornAt: "Teraka tamin'ny {dob} tany {pob}",
+                btnExportTxt: "Hamoaka TXT",
+                btnPrint: "Hanao Pirinty / PDF",
+                btnShareCopy: "Handika ny tatitra",
+                strength: "Ny Hery",
+                weakness: "Ny fahalemena",
+                talents: "Ny Talenta",
+                challenges: "Ny Sombiny manahirana",
+                loveLife: "Fiainam-pitiavana & Fianakaviana",
+                workBusiness: "Asa & Fandraharahana",
+                spiritualDev: "Fampandrosoana ny Tena & Ara-panahy",
+                quote: "Teny fanentanana mahafinaritra",
+                detailBtn: "Hijery ny tsipiriany feno",
+                personalYear: "Taona manokana",
+                universalYear: "Taona iraisana",
+                emptyHistory: "Tsy misy mombamomba voatahiry ao amin'ny tantara.",
+                menuBusiness: "Tetikasa & Orinasa",
+                businessFormTitle: "Famakafakana Tetikasa / Orinasa",
+                labelBizName: "Anaran'ny Orinasa na Tetikasa",
+                labelBizDob: "Andro hanombohana ny tetikasa",
+                btnBizAnalyze: "Fakafakao ny Tetikasa",
+                titleBizReport: "Vokatry ny Tetikasa",
+                tabPeriods: "Vintana & Fanomezana",
+                titleLuckyPeriods: "🍀 Fotoana Ahitana Vintana",
+                titleGiftGuide: "🎁 Fanomezana Mety Aminao",
+                harmonyTitle: "Fampifanarahana ny Hery (Accord)",
+                tempTitle: "Fahasalamana sy Ny Vatanao",
+                realTitle: "Dingana Lehibe amin'ny Fiainana"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        // Guard against sandbox iframe restriction for localStorage
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage access failed:", e);
+                    return null;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (e) {
+                    console.warn("Storage access failed:", e);
+                }
+            },
+            clear() {
+                try {
+                    localStorage.clear();
+                } catch (e) {
+                    console.warn("Storage access failed:", e);
+                }
+            },
+            removeItem(key) {
+                try {
+                    localStorage.removeItem(key);
+                } catch (e) {
+                    console.warn("Storage access failed:", e);
+                }
+            }
+        };
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('lang-select').value = lang;
+            document.getElementById('settings-lang-select').value = lang;
+
+            // Traduction des interfaces statiques
+            const trans = translations[lang];
+            document.getElementById('disclaimer-text').innerText = trans.disclaimer;
+            document.getElementById('hero-subtitle').innerText = trans.heroSubtitle;
+            document.getElementById('menu-new-analysis').innerText = trans.menuNew;
+            document.getElementById('menu-business-title').innerText = trans.menuBusiness;
+            document.getElementById('menu-history').innerText = trans.menuHist;
+            document.getElementById('menu-settings').innerText = trans.menuSet;
+            document.getElementById('menu-about').innerText = trans.menuAbt;
+            document.getElementById('form-title').innerText = trans.formTitle;
+            document.getElementById('label-name').innerText = trans.labelName;
+            document.getElementById('label-dob').innerText = trans.labelDob;
+            document.getElementById('label-gender').innerText = trans.labelGender;
+            document.getElementById('label-pob').innerText = trans.labelPob;
+            document.getElementById('opt-select').innerText = trans.optSelect;
+            document.getElementById('opt-female').innerText = trans.optFemale;
+            document.getElementById('opt-male').innerText = trans.optMale;
+            document.getElementById('opt-other').innerText = trans.optOther;
+            document.getElementById('btn-back').innerText = trans.btnBack;
+            document.getElementById('btn-analyze').innerText = trans.btnAnalyze;
+            document.getElementById('tab-title-numbers').innerText = trans.tabNumbers;
+            document.getElementById('tab-title-energies').innerText = trans.tabEnergies;
+            document.getElementById('tab-title-pythagore').innerText = trans.tabPythagore;
+            document.getElementById('tab-title-periods').innerText = trans.tabPeriods;
+            document.getElementById('tab-title-timeline').innerText = trans.tabTimeline;
+            document.getElementById('title-energy-balance').innerText = trans.energyBalance;
+            document.getElementById('title-energy-charts').innerText = trans.energyCharts;
+            document.getElementById('title-spiritual-guidance').innerText = trans.spiritualGuidance;
+            document.getElementById('title-pyth-grid').innerText = trans.pythGrid;
+            document.getElementById('desc-pyth-grid').innerText = trans.pythGridDesc;
+            document.getElementById('title-timeline').innerText = trans.timelineTitle;
+            document.getElementById('desc-timeline').innerText = trans.timelineDesc;
+            document.getElementById('btn-return-home').innerText = trans.btnReturnHome;
+            document.getElementById('history-title').innerText = trans.historyTitle;
+            document.getElementById('history-search').placeholder = trans.historySearch;
+            document.getElementById('btn-clear-history').innerText = trans.btnClear;
+            document.getElementById('settings-title').innerText = trans.settingsTitle;
+            document.getElementById('set-lang').innerText = trans.setLang;
+            document.getElementById('set-lang-desc').innerText = trans.setLangDesc;
+            document.getElementById('set-theme').innerText = trans.setTheme;
+            document.getElementById('set-theme-desc').innerText = trans.setThemeDesc;
+            document.getElementById('set-font').innerText = trans.setFont;
+            document.getElementById('set-font-desc').innerText = trans.setFontDesc;
+            document.getElementById('set-size').innerText = trans.setSize;
+            document.getElementById('set-size-desc').innerText = trans.setSizeDesc;
+            document.getElementById('set-reset').innerText = trans.setReset;
+            document.getElementById('set-reset-desc').innerText = trans.setResetDesc;
+            document.getElementById('about-desc1').innerText = trans.aboutDesc1;
+            document.getElementById('about-desc2').innerText = trans.aboutDesc2;
+            document.getElementById('about-legal-title').innerText = trans.aboutLegalTitle;
+            document.getElementById('about-legal-text').innerText = trans.aboutLegalText;
+            document.getElementById('btn-about-back').innerText = trans.btnBack;
+            document.getElementById('btn-settings-back').innerText = trans.btnBack;
+            document.getElementById('btn-history-back').innerText = trans.btnBack;
+            
+            // Textes liés aux entreprises
+            document.getElementById('business-form-title').innerText = trans.businessFormTitle;
+            document.getElementById('label-biz-name').innerText = trans.labelBizName;
+            document.getElementById('label-biz-dob').innerText = trans.labelBizDob;
+            document.getElementById('btn-biz-analyze').innerText = trans.btnBizAnalyze;
+            document.getElementById('title-biz-report').innerText = trans.titleBizReport;
+            document.getElementById('btn-biz-back').innerText = trans.btnBack;
+
+            // Health & Realisations header corrections
+            document.getElementById('title-health-temperament').innerText = "🩸 " + trans.tempTitle;
+            document.getElementById('title-major-realisations').innerText = "⏳ " + trans.realTitle;
+            document.getElementById('btn-exp-txt').innerText = trans.btnExportTxt;
+
+            safeStorage.setItem('num_mada_lang', lang);
+            
+            if (currentResultData) {
+                renderReport(currentResultData);
+            }
+            renderHistoryList();
+        }
+    </script>
+
+    <!-- =========================================================================
+         12. ALGORITHMES DE CALCULS NUMEROLOGIQUES ET DÉFINITIONS
+         ========================================================================= -->
+    <script>
+        // Table d'association pythagoricienne classique (Samson p.14 & 17)
+        const letterValues = {
+            a:1, b:2, c:3, d:4, e:5, f:6, g:7, h:8, i:9,
+            j:1, k:2, l:3, m:4, n:5, o:6, p:7, q:8, r:9,
+            s:1, t:2, u:3, v:4, w:5, x:6, y:7, z:8
+        };
+
+        const vowels = ['a', 'e', 'i', 'o', 'u', 'y'];
+
+        // Table des accords structurels d'après Samson & Brochka (Page 18)
+        const harmonyMatrix = {
+            1: { accords: [3, 5, 7, 8, 9], variables: [], desaccords: [1, 2, 4, 6] },
+            2: { accords: [1, 3, 8], variables: [4, 6, 7], desaccords: [2, 5, 9] },
+            3: { accords: [1, 2, 5, 6, 9], variables: [7, 8], desaccords: [3, 4] },
+            4: { accords: [6, 7], variables: [2], desaccords: [1, 4, 5, 8, 9] },
+            5: { accords: [1, 3, 5, 8, 9], variables: [7], desaccords: [2, 4, 6] },
+            6: { accords: [1, 3, 4, 7, 9], variables: [2, 8], desaccords: [5, 6] },
+            7: { accords: [4, 5], variables: [2, 3, 6], desaccords: [1, 7, 8, 9] },
+            8: { accords: [2], variables: [3, 6, 9], desaccords: [1, 4, 5, 7, 8] },
+            9: { accords: [3, 5, 6, 7], variables: [8], desaccords: [1, 2, 4, 9] }
+        };
+
+        function reduceNumber(num, preserveMaster = true) {
+            if (num === 0) return 0;
+            if (preserveMaster && (num === 11 || num === 22 || num === 33)) {
+                return num;
+            }
+            while (num > 9) {
+                let sum = 0;
+                let temp = num;
+                while (temp > 0) {
+                    sum += temp % 10;
+                    temp = Math.floor(temp / 10);
+                }
+                num = sum;
+                if (preserveMaster && (num === 11 || num === 22 || num === 33)) {
+                    return num;
+                }
+            }
+            return num;
+        }
+
+        function cleanString(str) {
+            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+        }
+
+        function calculateNumerology(name, dobStr, gender = '', pob = '', avatar = '') {
+            const cleanName = cleanString(name);
+            const dob = new Date(dobStr);
+            const day = dob.getDate();
+            const month = dob.getMonth() + 1;
+            const year = dob.getFullYear();
+
+            const sumDay = reduceNumber(day, false);
+            const sumMonth = reduceNumber(month, false);
+            const sumYear = reduceNumber(year, false);
+            const lifePath = reduceNumber(sumDay + sumMonth + sumYear, true);
+
+            let expressionSum = 0;
+            for (let char of cleanName) {
+                if (letterValues[char]) {
+                    expressionSum += letterValues[char];
+                }
+            }
+            const expressionNumber = reduceNumber(expressionSum, true);
+
+            let soulUrgeSum = 0;
+            for (let char of cleanName) {
+                if (vowels.includes(char) && letterValues[char]) {
+                    soulUrgeSum += letterValues[char];
+                }
+            }
+            const soulUrgeNumber = reduceNumber(soulUrgeSum, true);
+
+            let personalitySum = 0;
+            for (let char of cleanName) {
+                if (!vowels.includes(char) && letterValues[char]) {
+                    personalitySum += letterValues[char];
+                }
+            }
+            const personalityNumber = reduceNumber(personalitySum, true);
+
+            const maturityNumber = reduceNumber(lifePath + expressionNumber, true);
+            const birthdayNumber = reduceNumber(day, true);
+
+            const currentYear = 2026;
+            const personalYear = reduceNumber(sumDay + sumMonth + reduceNumber(currentYear, false), true);
+
+            const frequency = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0};
+            for (let char of cleanName) {
+                const val = letterValues[char];
+                if (val) frequency[val]++;
+            }
+            const dateDigits = dobStr.replace(/[^0-9]/g, "");
+            for (let d of dateDigits) {
+                const num = parseInt(d);
+                if (num > 0 && num <= 9) frequency[num]++;
+            }
+
+            const moneyEnergy = reduceNumber(personalityNumber + birthdayNumber, false);
+            const relationshipEnergy = reduceNumber(soulUrgeNumber + lifePath, false);
+            const healthEnergy = reduceNumber(lifePath + personalityNumber, false);
+            const spiritualEnergy = reduceNumber(soulUrgeNumber + maturityNumber, false);
+
+            return {
+                id: Date.now().toString(),
+                name,
+                dob: dobStr,
+                gender,
+                pob,
+                avatar,
+                calculations: {
+                    lifePath,
+                    expressionNumber,
+                    soulUrgeNumber,
+                    personalityNumber,
+                    maturityNumber,
+                    birthdayNumber,
+                    personalYear,
+                    frequency,
+                    energies: {
+                        money: moneyEnergy,
+                        relationship: relationshipEnergy,
+                        health: healthEnergy,
+                        spiritual: spiritualEnergy
+                    }
+                }
+            };
+        }
+    </script>
+
+    <!-- =========================================================================
+         13. BIBLIOTHÈQUE D'INTERPRÉTATIONS ET COMPLÉTUDE DES TRADUCTIONS
+         ========================================================================= -->
+    <script>
+        const numInterpretations = {
+            fr: {
+                1: {
+                    title: "L'Élan du Leader & Initiateur",
+                    desc: "Le 1 est le pionnier, le symbole du début, de l'indépendance, et de l'énergie masculine créatrice. C'est la vibration de l'autonomie et de la confiance en soi.",
+                    strengths: "Indépendance, esprit d'initiative, courage, détermination sans faille, forte volonté et leadership naturel.",
+                    weaknesses: "Égoïsme passager, tendance à l'autoritarisme, impatience et difficulté à travailler en équipe.",
+                    talents: "Créer de nouveaux concepts, mener des équipes vers le succès, innover dans des environnements incertains.",
+                    challenges: "Apprendre à écouter les autres et à canaliser son impulsivité naturelle.",
+                    love: "Passionné mais indépendant. A besoin d'un partenaire fort qui respecte sa liberté tout en lui offrant une assise stable.",
+                    work: "Excellent en tant qu'entrepreneur, directeur, chef de projet ou tout poste à haute autonomie.",
+                    spiritual: "Apprendre l'humilité tout en restant fort. La méditation par l'action lui convient parfaitement.",
+                    quote: "« Le premier pas est toujours le plus difficile à faire, mais c'est le seul qui compte. »"
+                },
+                2: {
+                    title: "Le Médiateur & Partenaire Harmonieux",
+                    desc: "Le 2 symbolise l'équilibre, la réceptivité, l'intuition et la coopération. C'est l'essence de la diplomatie et de la recherche constante d'harmonie.",
+                    strengths: "Sensibilité, empathie, diplomatie, douceur, capacité d'écoute et sens aigu de l'observation.",
+                    weaknesses: "Dépendance affective, indécision chronique, susceptibilité excessive et peur du conflit.",
+                    talents: "Résoudre les conflits complexes par la négociation pacifique, harmoniser un espace ou un groupe.",
+                    challenges: "S'affirmer sans crainte et apprendre à dire non quand cela est nécessaire.",
+                    love: "Très attentionné et fusionnel. Le couple est une priorité absolue, cherche l'union et l'équilibre parfait.",
+                    work: "Médiateur, psychologue, assistant de direction, diplomate ou métiers dans les relations humaines.",
+                    spiritual: "S'ouvrir à son intuition profonde et comprendre les forces d'attraction subtiles.",
+                    quote: "« L'harmonie n'est pas dans l'uniformité, mais dans la conciliation des différences. »"
+                },
+                3: {
+                    title: "Le Communicateur Créateur & Optimiste",
+                    desc: "Le 3 représente l'expression personnelle, la créativité débordante, la communication et la joie de vivre.",
+                    strengths: "Charisme, éloquence, joie de vivre communicative, créativité artistique et grande sociabilité.",
+                    weaknesses: "Dispersion d'énergie, tendance à l'exagération ou au bavardage futile, vanité superficielle.",
+                    talents: "Écriture, art, théâtre, prise de parole en public et motivation des autres.",
+                    challenges: "Rester focalisé sur un objectif à long terme et ne pas gaspiller son énergie.",
+                    love: "Séducteur, aime le jeu et l'amusement. A besoin d'échanges intellectuels riches et d'une joie partagée au quotidien.",
+                    work: "Artiste, journaliste, marketeur, enseignant ou toute fonction liée à la communication publique.",
+                    spiritual: "Exprimer la vérité universelle à travers l'art et la parole authentique.",
+                    quote: "« La vie est une toile blanche sur laquelle vous devez jeter toute la peinture possible. »"
+                },
+                4: {
+                    title: "Le Bâtisseur Méthodique & Organisé",
+                    desc: "Le 4 est le symbole de la stabilité, du travail acharné, de la discipline, de l'ordre et des fondations solides.",
+                    strengths: "Rigueur, loyauté absolue, sens de l'organisation, pragmatisme et persévérance.",
+                    weaknesses: "Rigidité mentale, peur panique du changement, tendance au surmenage professionnel.",
+                    talents: "Gestion de projet, planification stratégique, construction matérielle et sécurisation des processus.",
+                    challenges: "Accepter l'imprévu comme une opportunité d'évolution plutôt que comme un danger.",
+                    love: "Fidèle et protecteur. Cherche à bâtir un foyer solide sur des bases financières et émotionnelles sûres.",
+                    work: "Ingénieur, comptable, gestionnaire, administrateur ou artisan de haut niveau.",
+                    spiritual: "Trouver la structure divine cachée dans la matière et la géométrie de la vie.",
+                    quote: "« Rien de grand ne se construit sans de solides fondations et une patience infinie. »"
+                },
+                5: {
+                    title: "L'Aventurier Libre & Adaptable",
+                    desc: "Le 5 représente la liberté individuelle, le mouvement perpétuel, la curiosité et l'adaptation au changement.",
+                    strengths: "Dynamisme, polyvalence innée, curiosité d'esprit, sens aigu de l'aventure et adaptabilité rapide.",
+                    weaknesses: "Instabilité chronique, impulsivité démesurée, peur de l'engagement et excès en tout genre.",
+                    talents: "Apprendre rapidement de nouvelles langues ou compétences, communiquer des idées novatrices.",
+                    challenges: "Trouver la liberté intérieure sans avoir besoin de fuir constamment la routine.",
+                    love: "Passionné et imprévisible. A besoin d'espace personnel et d'un partenaire qui partage son amour du voyage.",
+                    work: "Commercial itinérant, guide touristique, consultant, entrepreneur ou créateur indépendant.",
+                    spiritual: "Expérimenter l'unité à travers la diversité infinie des expériences humaines.",
+                    quote: "« La liberté n'est pas l'absence d'engagement, mais la capacité de choisir ce qui nous élève. »"
+                },
+                6: {
+                    title: "Le Protecteur Bienveillant & Responsable",
+                    desc: "Le 6 incarne la responsabilité, l'amour inconditionnel, la famille, le sens artistique et la beauté sous toutes ses formes.",
+                    strengths: "Compassion, générosité, sens du devoir familial, esthétisme raffiné et loyauté envers ses proches.",
+                    weaknesses: "Tendance à l'ingérence, perfectionnisme maladif et sacrifice de soi excessif.",
+                    talents: "Prendre soin d'autrui, enseigner, soigner, créer un cadre de vie chaleureux et équilibré.",
+                    challenges: "Apprendre à s'aimer soi-même avant de vouloir sauver le monde entier.",
+                    love: "Romantique, dévoué et tendre. Aspire à une vie de famille paisible et cherche une relation harmonieuse.",
+                    work: "Médecin, psychothérapeute, enseignant, designer d'intérieur ou travailleur social.",
+                    spiritual: "Manifester l'amour divin et la beauté harmonieuse à travers le service aux autres.",
+                    quote: "« Le plus grand bonheur est de se sentir utile aux autres et de semer l'amour autour de soi. »"
+                },
+                7: {
+                    title: "Le Chercheur de Vérité & Sage Spirituel",
+                    desc: "Le 7 est le chiffre de l'analyse mentale, de la recherche scientifique, de la méditation et de la quête spirituelle.",
+                    strengths: "Intelligence analytique, intuition fine, indépendance d'esprit, profondeur et sagesse.",
+                    weaknesses: "Isolement, cynisme, froideur apparente et propension à trop intellectualiser ses émotions.",
+                    talents: "Recherche scientifique, philosophie, programmation complexe, décodage de secrets.",
+                    challenges: "Équilibrer l'esprit rationnel et l'ouverture du cœur spirituel.",
+                    love: "Réservé et sélectif. Cherche une connexion d'âme et de l'esprit plutôt qu'une passion éphémère.",
+                    work: "Scientifique, analyste de données, philosophe, astrologue ou chercheur académique.",
+                    spiritual: "La quête de la vérité ultime par l'étude des lois universelles et le silence intérieur.",
+                    quote: "« Connais-toi toi-même, et tu connaîtras l'univers et les dieux. »"
+                },
+                8: {
+                    title: "Le Leader Matériel & Visionnaire d'Affaires",
+                    desc: "Le 8 symbolise le pouvoir matériel, l'ambition, le karma (cause à effet), la justice et la réussite financière.",
+                    strengths: "Sens aigu des affaires, force mentale de premier ordre, autorité naturelle et résilience.",
+                    weaknesses: "Attraction exclusive pour le pouvoir ou l'argent, autoritarisme et rancune tenace.",
+                    talents: "Gérer de grands budgets, redresser des situations financières désespérées, diriger des entreprises.",
+                    challenges: "Utiliser son pouvoir matériel au service de l'évolution collective plutôt que pour l'égo.",
+                    love: "Protecteur et généreux matériellement. Exige de la loyauté et aime briller en société avec son partenaire.",
+                    work: "Banquier, dirigeant d'entreprise, avocat d'affaires, promoteur immobilier ou investisseur.",
+                    spiritual: "Maîtriser les lois de manifestation matérielle sans s'attacher aux illusions terrestres.",
+                    quote: "« Le succès ne consiste pas à posséder beaucoup, mais à savoir utiliser son pouvoir avec sagesse. »"
+                },
+                9: {
+                    title: "L'Idéaliste Universel & Humanitaire",
+                    desc: "Le 9 représente la fin d'un cycle, l'accomplissement spirituel, la compassion universelle et le désintéressement.",
+                    strengths: "Générosité planétaire, tolérance universelle, ouverture d'esprit, altruisme et intuition.",
+                    weaknesses: "Idéalisme utopique, tendance à la mélancolie ou à vivre dans le passé.",
+                    talents: "Inspirer de grands groupes de personnes, oeuvrer pour des causes globales, guider spirituellement.",
+                    challenges: "Accepter de laisser partir ce qui doit mourir pour entamer de nouveaux cycles.",
+                    love: "Romantique et idéaliste. Cherche un partenaire partageant des valeurs d'entraide et de progrès humain.",
+                    work: "Artiste engagé, humanitaire, enseignant spirituel, diplomate international ou bénévole.",
+                    spiritual: "L'amour inconditionnel et la fusion avec la conscience universelle.",
+                    quote: "« Soyez le changement que vous voulez voir dans ce monde. »"
+                },
+                11: {
+                    title: "Le Maître Nombre 11 : Le Messager Intuitif",
+                    desc: "Le 11 est un Maître Nombre. Il possède une intuition exceptionnelle, une sensibilité exacerbée et une forte connexion spirituelle.",
+                    strengths: "Perception extrasensorielle, vision prophétique, charisme magnétique et haute inspiration.",
+                    weaknesses: "Forte tension nerveuse, anxiété, sentiment d'incompréhension et instabilité psychologique.",
+                    talents: "Canaliser des idées révolutionnaires, inspirer les autres par la parole et guider spirituellement.",
+                    challenges: "Canaliser cette immense charge énergétique sans détruire son propre système nerveux.",
+                    love: "Intense et spirituel. A besoin d'une âme sœur capable de comprendre sa sensibilité hors norme.",
+                    work: "Conférencier, médium, innovateur technologique, écrivain inspiré ou psychologue visionnaire.",
+                    spiritual: "Servir de pont de lumière entre le monde physique et les plans spirituels subtils.",
+                    quote: "« La lumière brille de façon plus intense dans l'obscurité pour guider les âmes égarées. »"
+                },
+                22: {
+                    title: "Le Maître Nombre 22 : Le Maître Bâtisseur",
+                    desc: "Le 22 est le plus puissant de tous les nombres. Il allie l'idéalisme du 11 à la capacité de concrétisation matérielle du 4.",
+                    strengths: "Vision d'envergure internationale, sens exceptionnel de l'organisation et capacité de manifestation.",
+                    weaknesses: "Pression intérieure écrasante, peur de l'échec et risque d'arrogance intellectuelle.",
+                    talents: "Concevoir et réaliser des projets gigantesques utiles à l'humanité entière.",
+                    challenges: "Mettre son génie pratique uniquement au service du bien commun.",
+                    love: "A besoin de stabilité et de soutien pour accomplir sa mission. Son partenaire doit être solide et autonome.",
+                    work: "Architecte de grands projets, bâtisseur d'entreprises mondiales, leader politique visionnaire.",
+                    spiritual: "Ancrer les structures spirituelles les plus élevées directement dans le plan terrestre concret.",
+                    quote: "« Le rêveur conçoit l'avenir, mais le maître bâtisseur lui donne une forme matérielle. »"
+                },
+                33: {
+                    title: "Le Maître Nombre 33 : Le Maître Enseignant",
+                    desc: "Le 33 représente l'amour inconditionnel absolu, le sacrifice de soi consenti et la transmission spirituelle pure.",
+                    strengths: "Dévouement total aux autres, charisme protecteur, créativité spirituelle et immense compassion.",
+                    weaknesses: "Fardeau émotionnel lourd, sacrifice excessif menant à l'épuisement personnel.",
+                    talents: "Élever la conscience des masses, soigner par la présence et enseigner la sagesse divine.",
+                    challenges: "Trouver l'équilibre entre donner et recevoir sans se faire consumer par son propre feu d'amour.",
+                    love: "Aime sans condition mais peut oublier ses propres besoins. Nécessite un partenaire compréhensif et doux.",
+                    work: "Guide spirituel majeur, enseignant d'envergure, grand thérapeute ou artiste humaniste.",
+                    spiritual: "Devenir un canal d'amour inconditionnel pour guérir le cœur blessé de la création.",
+                    quote: "« L'amour est la seule force capable de transformer un ennemi en un ami sincère. »"
+                }
+            },
+            mg: {
+                1: {
+                    title: "Ny Mpitarika sy ny Mpanorina (Leader)",
+                    desc: "Ny 1 dia maneho ny fahaleovan-tena, ny fahasahiana ary ny hery hitarika. Izany no hovitrovitry ny fahatokisan-tena.",
+                    strengths: "Fahaleovan-tena, fandraisana andraikitra, fahasahiana ary fitarihana voajanahary.",
+                    weaknesses: "Fitiavan-tena, fahasiahana, tsy faharetana amin'ny hafa.",
+                    talents: "Mamorona hevitra vaovao, mitarika tarika, mandroso amin'ny tsy fantatra.",
+                    challenges: "Mianatra mihaino ny hafa sy mifehy ny firehetana.",
+                    love: "Mirehitra nefa mila fahafahana. Mila vady matanjaka manaja ny fahalalany.",
+                    work: "Mpamorona orinasa, talen'ny tetikasa, mpitondra.",
+                    spiritual: "Mianatra ny fanetren-tena nefa mijanona ho matanjaka.",
+                    quote: "« Ny dingana voalohany foana no sarotra indrindra, nefa izany ihany no manomboka ny dia. »"
+                },
+                2: {
+                    title: "Ny Mpanelanelana sy ny Mpiray Dia (Médiateur)",
+                    desc: "Ny 2 dia maneho ny fitoviana, ny fahaiza-mihaino, ny fahatsapana ny hafa ary ny fitadiavana firindrana.",
+                    strengths: "Fahatsapana, fahaizana miara-miasa, fahamoram-panahy ary fitoniana.",
+                    weaknesses: "Miankina be loatra amin'ny hafa, fahasosorana haingana, tahotra ny ady.",
+                    talents: "Mamaha ny olana sarotra amin'ny fomba amim-pahalemem-panahy.",
+                    challenges: "Mianatra miteny hoe 'tsia' rehefa ilaina izany.",
+                    love: "Mifantoka tanteraka amin'ny vady sy ny tokantrano. Mitady fitiavana madio.",
+                    work: "Mpanolotsaina, mpanampy, mpiasa sosialy, mpitsabo.",
+                    spiritual: "Mamoha ny siansa anaty sy ny fahalalana ny fo.",
+                    quote: "« Ny firindrana dia tsy amin'ny fitoviana, fa amin'ny fampitambarana ny fahasamihafana. »"
+                },
+                3: {
+                    title: "Ny Mpanentana sy ny Mpamatsy Hafaliana (Créatif)",
+                    desc: "Ny 3 dia maneho ny fanehoan-kevitra, ny famoronana kanto, ny resaka ary ny fifaliana amin'ny fiainana.",
+                    strengths: "Fahaiza-miteny, hafaliana lehibe, fisbaboana ary fahaiza-miaina.",
+                    weaknesses: "Miparitaka hery, fitiavana haitraitra fotsiny, tsy fitandremana amin'ny resaka.",
+                    talents: "Soratra, kanto, fitenenana imason'ny vahoaka, famporisihana ny hafa.",
+                    challenges: "Mifantoka amin'ny tanjona tokana fa tsy hihahaka.",
+                    love: "Tia milalao sy manadala, mila resaka mahaliana sy fifaliana miaraka isan'andro.",
+                    work: "Mpanakanto, mpanao gazety, mpampianatra, mpanentana.",
+                    spiritual: "Maneho ny fahamarinana amin'ny alalan'ny kanto sy ny teny mahafinaritra.",
+                    quote: "« Ny fiainana dia lamba fotsy tokony handokoana amin'ny loko tsara tarehy rehetra. »"
+                },
+                4: {
+                    title: "Ny Mpanorina sy ny Mpandrafitra Matanjaka (Bâtisseur)",
+                    desc: "Ny 4 dia maneho ny fahamarinan-toerana, ny asa mafy, ny lamina, ny fitsipi-pitondran-tena ary ny fanorenana.",
+                    strengths: "Fahamendrehana, tsy fivadihana, faharetana, lamina ary fanatanterahana.",
+                    weaknesses: "Hamafin-doha, tahotra ny fiovana, miasa loatra ka manadino ny tena.",
+                    talents: "Fandrindrana tetikasa, fanorenana zavatra azo tsapain-tanana.",
+                    challenges: "Manaiky ny tsy ampoizina ho toy ya fitaovana fampandrosoana.",
+                    love: "Tsy mivadika ary miaro ny vady. Manorina tokantrano mafy orina.",
+                    work: "Injeniera, mpitantana vola, mpandrafitra na mpanao asa tanana ambony.",
+                    spiritual: "Mitady ny firindran'Andriamanitra ao anatin'ny zavatra hita maso.",
+                    quote: "« Tsy misy zavatra lehibe azo aorina raha tsy misy fototra mafy sy faharetana tsy manam-petra. »"
+                },
+                5: {
+                    title: "Ny Mpandeha sy ny Tia Fahafahana (Aventurier)",
+                    desc: "Ny 5 dia maneho ny fahafahana manokana, ny fiovana matetika, ny fahalianana ary ny fizahan-tany.",
+                    strengths: "Hakingana, fahaiza-mampifanaraka haingana, fitiavana fizahan-tany.",
+                    weaknesses: "Tsy fitoniana, firohotana be loatra, tahotra ny ho voafatotra.",
+                    talents: "Mianatra haingana, mizara hevitra vaovao amin'ny olona samihafa.",
+                    challenges: "Mitady ny fahafahana anaty fa tsy handositra ny zava-misy foana.",
+                    love: "Tia fientanentanana. Mila malalaka tsara ary mila vady miara-dia aminy.",
+                    work: "Mpivarotra mandehandeha, mpitari-dalana, mpandraharaha mahaleo tena.",
+                    spiritual: "Mahatsapa ny firaisana ao anatin'ny fahasamihafan'ny olombelona rehetra.",
+                    quote: "« Ny fahafahana dia tsy ny fandosirana adidy, fa ny fahafahana misafidy izay manandratra the saina. »"
+                }
+            }
+        };
+
+        // Fail-safe handler to prevent undefined translation runtime crashes
+        function getInterpretation(num, lang) {
+            if (numInterpretations[lang] && numInterpretations[lang][num]) {
+                return numInterpretations[lang][num];
+            }
+            if (numInterpretations['fr'] && numInterpretations['fr'][num]) {
+                return numInterpretations['fr'][num];
+            }
+            return {
+                title: lang === 'fr' ? "Inconnu" : "Tsy fantatra",
+                desc: lang === 'fr' ? "Description non disponible." : "Tsy misy famaritana.",
+                strengths: "N/A",
+                weaknesses: "N/A",
+                talents: "N/A",
+                challenges: "N/A",
+                love: "N/A",
+                work: "N/A",
+                spiritual: "N/A",
+                quote: "N/A"
+            };
+        }
+
+        const giftGuideTexts = {
+            fr: {
+                1: "Un stylo de luxe, un livre sur les grands chefs d'État, une montre haut de gamme, des roses rouges ou un rubis d'éclat.",
+                2: "Un roman d'amour captivant, une perle de culture, des accessoires culinaires élégants ou un beau livre de contes de fées.",
+                3: "Une invitation au théâtre ou au restaurant, un téléphone portable moderne, une topaze étincelante ou un joli tableau décoratif.",
+                4: "Une encyclopédie riche, un vêtement confortable et bien coupé, un bel objet en bois pour le jardin ou un coffret de bricolage.",
+                5: "Un guide de voyage d'un pays exotique, une turquoise, un saphir profond, un maillot sportif haut de gamme ou un accessoire de voiture original.",
+                6: "Un produit de beauté délicat, un parfum de grande marque, une œuvre d'art lumineuse, un bouquet de lilas frais ou de la lingerie fine.",
+                7: "Un livre scientifique, un ouvrage ésotérique mystérieux, de belles jumelles pour observer la nature, ou un guide de médecine douce.",
+                8: "Un magazine ou livre financier d'envergure, une montre de marque, un bijou d'exception, une amaryllis royale ou un vêtement de créateur.",
+                9: "Un diamant de réflexion, un appareil photo de haute technicité, un billet de concert philharmonique ou un livre sur les sciences humaines."
+            },
+            mg: {
+                1: "Penina sarobidy sy raitra, boky momba ny mpitondra fanjakana lehibe, famantaranandro avo lenta, raozy mena tsara tarehy.",
+                2: "Boky tantaram-pitiavana mahaliana, perla tsara tarehy, fitaovana fandrahoan-tsakafo kanto na boky momba ny tantaran'ny nify nentim-paharazana.",
+                3: "Fanasana handeha hijery teatra na hisakafo any amin'ny hotely lehibe, finday maoderina, vato topaze mamirapiratra.",
+                4: "Boky mpanampy amin'ny fahalalana ankapobeny (encyclopédie), akanjo tsara zaitra sady mahafinaritra, fitaovana fiasana tany na zaridaina.",
+                5: "Boky mpitari-dalana amin'ny fizahan-tany, vato turquoise, saphir, akanjo fanatanjahantena ambony na kojakoja fampiasa anaty fiara.",
+                6: "Parfum sarobidy be hanitra, asa kanto mamirapiratra, voninkazo lilas vaovao, fitaovana fanaovana haingo an-trano kanto.",
+                7: "Boky siantifika na fikarohana lalina, boky momba ny fitsaboana nentim-paharazana, fitaovana fitopolorana kanto.",
+                8: "Boky momba ny fandraharahana sy ny varotra, famantaranandro raitra sy fantatra, firavaka volamena, fanasana hisakafo lehibe.",
+                9: "Vato diamondra mamirapiratra, fitaovana fakan-tsary raitra, tapakila hijerena fampisehoana kanto na boky momba ny fampandrosoana ny olona."
+            }
+        };
+
+        const luckyMonthsTable = {
+            1: { very: [2, 4, 11], fav: [6, 7] },
+            2: { very: [1, 3, 10, 12], fav: [4, 5, 6, 8] },
+            3: { very: [2, 9, 11], fav: [3, 4, 5, 12] },
+            4: { very: [1, 8, 10], fav: [2, 3, 4, 7, 11, 12] },
+            5: { very: [7, 9], fav: [1, 2, 3, 5, 6, 10, 11, 12] },
+            6: { very: [7, 8], fav: [1, 2, 5, 9, 10, 11] },
+            7: { very: [1, 5, 7, 10], fav: [3, 4, 8, 9, 12] },
+            8: { very: [4, 7], fav: [1, 2, 3, 7, 8, 9, 10, 11] },
+            9: { very: [3, 5, 12], fav: [6, 7, 8] }
+        };
+
+        const luckyDaysTable = {
+            1: [2, 4, 11, 13, 20, 22, 29, 31],
+            2: [1, 3, 10, 12, 19, 21, 28, 30],
+            3: [2, 9, 11, 18, 20, 27, 29],
+            4: [1, 8, 10, 17, 19, 26, 28],
+            5: [7, 9, 16, 18, 25, 27],
+            6: [6, 8, 15, 17, 24, 26],
+            7: [5, 7, 14, 16, 23, 25],
+            8: [4, 6, 13, 15, 22, 24, 31],
+            9: [3, 5, 12, 14, 21, 23, 30]
+        };
+
+        const monthNamesFr = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+        const monthNamesMg = ["Janoary", "Febroary", "Martsa", "Aprily", "May", "Ohatra", "Jolay", "Aogositra", "Septambra", "Oktobra", "Novambra", "Desambra"];
+    </script>
+
+    <!-- =========================================================================
+         14. DIALOGUES ET NOTIFICATIONS CUSTOM (Anti-Crash Sandbox)
+         ========================================================================= -->
+    <script>
+        // Custom Toast Notifications
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-msg').innerText = msg;
+            document.getElementById('toast-icon').innerText = icon;
+            toast.style.display = "block";
+            
+            // Clear existing timeout
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.style.display = "none";
+            }, 3500);
+        }
+
+        // Custom Confirmation Modal promise handler
+        let confirmPromiseResolver = null;
+        function showConfirm(text, title = "Confirmation") {
+            document.getElementById('confirm-modal-title').innerText = title;
+            document.getElementById('confirm-modal-text').innerText = text;
+            
+            const trans = translations[currentLang];
+            document.getElementById('confirm-cancel-btn').innerText = currentLang === 'fr' ? "Annuler" : "Ajanona";
+            document.getElementById('confirm-ok-btn').innerText = currentLang === 'fr' ? "Confirmer" : "Eny, tohizo";
+            
+            document.getElementById('confirm-modal').style.display = "flex";
+            return new Promise((resolve) => {
+                confirmPromiseResolver = resolve;
+            });
+        }
+
+        function closeConfirmModal(result) {
+            document.getElementById('confirm-modal').style.display = "none";
+            if (confirmPromiseResolver) {
+                confirmPromiseResolver(result);
+            }
+        }
+    </script>
+
+    <!-- =========================================================================
+         15. GESTION DU RAPPORT COMPLET ET DE L'AFFICHAGE DU PROFIL
+         ========================================================================= -->
+    <script>
+        let currentResultData = null;
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const dob = document.getElementById('form-dob').value;
+            const gender = document.getElementById('form-gender').value;
+            const pob = document.getElementById('form-pob').value;
+            const avatar = tempAvatarData || "";
+
+            if (!name || !dob) return;
+
+            const result = calculateNumerology(name, dob, gender, pob, avatar);
+            currentResultData = result;
+
+            saveToHistory(result);
+            renderReport(result);
+            showView('report-view');
+        }
+
+        let tempAvatarData = "";
+        function previewAvatar(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempAvatarData = e.target.result;
+                    const previewBox = document.getElementById('avatar-preview-box');
+                    previewBox.style.backgroundImage = `url(${tempAvatarData})`;
+                    previewBox.innerText = "";
+                    previewBox.style.border = "none";
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderReport(data) {
+            const trans = translations[currentLang];
+            const calc = data.calculations;
+
+            const avatarDisplay = document.getElementById('report-avatar-display');
+            if (data.avatar) {
+                avatarDisplay.style.backgroundImage = `url(${data.avatar})`;
+                avatarDisplay.innerText = "";
+            } else {
+                avatarDisplay.style.backgroundImage = "none";
+                avatarDisplay.innerText = data.name.charAt(0).toUpperCase();
+            }
+
+            document.getElementById('report-username').innerText = data.name;
+            
+            const dobFormatted = new Date(data.dob).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'mg-MG', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+            const locationText = data.pob ? data.pob : "---";
+            document.getElementById('report-user-details').innerText = trans.bornAt.replace("{dob}", dobFormatted).replace("{pob}", locationText);
+
+            // Harmony scoring
+            const harmonyBox = document.getElementById('harmony-box-container');
+            const lpVal = reduceNumber(calc.lifePath, false); 
+            const expVal = reduceNumber(calc.expressionNumber, false);
+            
+            let harmonyScore = 50; 
+            let harmonyLabel = currentLang === 'fr' ? "Neutre ou Variable" : "Antonony na Miovaova";
+            
+            if (harmonyMatrix[lpVal]) {
+                const lpAccords = harmonyMatrix[lpVal];
+                if (lpAccords.accords.includes(expVal)) {
+                    harmonyScore = 95;
+                    harmonyLabel = currentLang === 'fr' ? "Forte Concordance & Harmonie" : "Hery Mifameno mafy (Accord)";
+                } else if (lpAccords.desaccords.includes(expVal)) {
+                    harmonyScore = 25;
+                    harmonyLabel = currentLang === 'fr' ? "Désaccord Vibratoire / Efforts requis" : "Misy fifanoherana (Désaccord)";
+                }
+            }
+
+            harmonyBox.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 style="font-weight: 800; font-size: 1.1rem; color: var(--text-main);">${trans.harmonyTitle}</h4>
+                    <span style="font-size: 1.5rem; font-weight: 900; color: ${harmonyScore > 60 ? '#10b981' : (harmonyScore < 40 ? '#ef4444' : '#f59e0b')};">${harmonyScore}%</span>
+                </div>
+                <div class="energy-track" style="height: 12px; margin-bottom: 8px;">
+                    <div class="energy-fill" style="width: ${harmonyScore}%; background: ${harmonyScore > 60 ? '#10b981' : (harmonyScore < 40 ? '#ef4444' : '#f59e0b')};"></div>
+                </div>
+                <p style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">${harmonyLabel} (${currentLang === 'fr' ? 'Chemin de Vie' : 'Lalan-tsaina'} ${calc.lifePath} &bull; ${currentLang === 'fr' ? 'Expression' : 'Fanehoana'} ${calc.expressionNumber})</p>
+            `;
+
+            // Generation of numbers grids
+            const numbersContainer = document.getElementById('main-numbers-container');
+            numbersContainer.innerHTML = "";
+
+            const coreNms = [
+                { id: 'lifePath', label: currentLang === 'fr' ? "Chemin de Vie" : "Lalan-tsaina (Chemin de Vie)", val: calc.lifePath, formula: "Jour + Mois + Année" },
+                { id: 'expressionNumber', label: currentLang === 'fr' ? "Nombre d'Expression" : "Fanehoana (Expression Number)", val: calc.expressionNumber, formula: "Somme des lettres" },
+                { id: 'soulUrgeNumber', label: currentLang === 'fr' ? "Élan Spirituel" : "Hery Anaty (Soul Urge)", val: calc.soulUrgeNumber, formula: "Somme des voyelles" },
+                { id: 'personalityNumber', label: currentLang === 'fr' ? "Nombre de Personnalité" : "Fisehoana Ivelany (Personality)", val: calc.personalityNumber, formula: "Somme des consonnes" },
+                { id: 'maturityNumber', label: currentLang === 'fr' ? "Nombre de Maturité" : "Maturité Number", val: calc.maturityNumber, formula: "Chemin de Vie + Expression" },
+                { id: 'birthdayNumber', label: currentLang === 'fr' ? "Nombre du Jour de Naissance" : "Andro Nahaterahana", val: calc.birthdayNumber, formula: "Jour de naissance" },
+                { id: 'personalYear', label: currentLang === 'fr' ? "Année Personnelle (2026)" : "Taona Manokana (2026)", val: calc.personalYear, formula: "Jour + Mois + 2026" }
+            ];
+
+            coreNms.forEach(item => {
+                const interp = getInterpretation(item.val, currentLang);
+                const card = document.createElement('div');
+                card.className = "number-card";
+                card.onclick = () => openDetailedModal(item.label, item.val);
+                card.innerHTML = `
+                    <div class="num-card-title">${item.label}</div>
+                    <div class="num-card-value">${item.val}</div>
+                    <div class="num-card-formula">${item.formula}</div>
+                    <div class="num-card-summary" style="font-weight: 600; color: var(--primary-color); margin-bottom: 6px;">${interp.title}</div>
+                    <div class="num-card-summary" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${interp.desc}</div>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 16px; padding: 6px; font-size: 0.8rem;">${trans.detailBtn}</button>
+                `;
+                numbersContainer.appendChild(card);
+            });
+
+            // elements and constitutional temperament
+            let feuCount = 0; let terreCount = 0; let eauCount = 0; let airCount = 0;
+            const countsToCheck = [calc.lifePath, calc.expressionNumber, calc.soulUrgeNumber, calc.personalityNumber, calc.birthdayNumber];
+            
+            countsToCheck.forEach(num => {
+                const reducedVal = reduceNumber(num, false);
+                if ([1, 9].includes(reducedVal)) feuCount++;
+                else if ([4, 6, 8].includes(reducedVal)) terreCount++;
+                else if ([2, 7].includes(reducedVal)) eauCount++;
+                else if ([3, 5].includes(reducedVal)) airCount++;
+            });
+
+            const totalEle = feuCount + terreCount + eauCount + airCount || 1;
+            const feuPercent = Math.round((feuCount / totalEle) * 100);
+            const terrePercent = Math.round((terreCount / totalEle) * 100);
+            const eauPercent = Math.round((eauCount / totalEle) * 100);
+            const airPercent = Math.round((airCount / totalEle) * 100);
+
+            let tempName = ""; let tempDesc = "";
+            const maxVal = Math.max(feuPercent, terrePercent, eauPercent, airPercent);
+
+            if (maxVal === feuPercent) {
+                tempName = currentLang === 'fr' ? "Le Bilieux (Feu Dominant)" : "Mpandeha Mafy (Feu Dominant)";
+                tempDesc = currentLang === 'fr' 
+                    ? "Sujet aux troubles digestifs, cardiaques et circulatoires. Favoriser la relaxation, une alimentation saine, et réguler la colère par la phytothérapie (ex: aubépine, passiflore)." 
+                    : "Mora tohina ny vavony sy ny tsinay, ary ny fo. Mitandrema amin'ny rarin-tsaina, mampiasà ravin-kazo manome hery toy ny aubépine.";
+            } else if (maxVal === airPercent) {
+                tempName = currentLang === 'fr' ? "Le Nerveux (Air Dominant)" : "Be Rarin-tsaina (Air Dominant)";
+                tempDesc = currentLang === 'fr' 
+                    ? "Forte tendance à l'épuisement mental, à l'anxiété et aux insomnies. Éviter les excitants. Pratiquer des exercices respiratoires et utiliser la lavande ou la mélisse en aromathérapie." 
+                    : "Mora reraka saina ary tsy mahasondrian-tory. Fadio ny zava-pisotro mampihetsi-po loatra. Mampiasà menaka manitra melisse na lavande.";
+            } else if (maxVal === eauPercent) {
+                tempName = currentLang === 'fr' ? "Le Lymphatique (Eau Dominante)" : "Malemy paika (Eau Dominante)";
+                tempDesc = currentLang === 'fr' 
+                    ? "Prédisposition à la rétention d'eau, lenteur digestive ou fatigue circulatoire. Préférer le drainage lymphatique, l'activité physique modérée et les tisanes diurétiques." 
+                    : "Mora miandrona rano anaty vatana ary malemy ny fandevonan-kanina. Miezaha miala voly amin'ny alalan'ny fanatanjahantena ary misotroa dite manala rano.";
+            } else {
+                tempName = currentLang === 'fr' ? "Le Sanguin (Terre Dominante)" : "Be Rà (Terre Dominante)";
+                tempDesc = currentLang === 'fr' 
+                    ? "Tendance à l'hypertension et aux congestions. Préférer une alimentation légère pauvre en sel et privilégier des exercices cardiovasculaires réguliers." 
+                    : "Mora midangana ny tosidra. Fadio ny sakafo be sira na be menaka, manaova fanatanjahantena mikolokolo ny fo.";
+            }
+
+            const healthContainer = document.getElementById('health-temperament-content');
+            healthContainer.innerHTML = `
+                <p><strong>${tempName}</strong></p>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">${tempDesc}</p>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 0.85rem; text-align: center;">
+                    <div>🔥 ${currentLang === 'fr' ? 'Feu' : 'Afo'} (${feuPercent}%)</div>
+                    <div>🌱 ${currentLang === 'fr' ? 'Terre' : 'Tany'} (${terrePercent}%)</div>
+                    <div>💧 ${currentLang === 'fr' ? 'Eau' : 'Rano'} (${eauPercent}%)</div>
+                    <div>🌬️ ${currentLang === 'fr' ? 'Air' : 'Rivotra'} (${airPercent}%)</div>
+                </div>
+            `;
+
+            // Energy Theme meters
+            const energiesList = document.getElementById('theme-energies-list');
+            energiesList.innerHTML = "";
+
+            const energyThemes = [
+                { label: currentLang === 'fr' ? "Énergie Financière & Abondance" : "Angovo sy Harena", val: calc.energies.money },
+                { label: currentLang === 'fr' ? "Énergie Relationnelle & Amour" : "Angovo sy Fifandraisana", val: calc.energies.relationship },
+                { label: currentLang === 'fr' ? "Énergie Spirituelle & Intuition" : "Angovo sy Fanahy", val: calc.energies.spiritual },
+                { label: currentLang === 'fr' ? "Vigueur Physique (Santé)" : "Hery sy Fahasalamana (Tsy misy heviny ara-pitsaboana)", val: calc.energies.health }
+            ];
+
+            energyThemes.forEach(theme => {
+                const percentage = Math.round((theme.val / 9) * 100);
+                energiesList.innerHTML += `
+                    <div class="energy-bar-container">
+                        <div class="energy-label">
+                            <span style="font-weight: 600;">${theme.label}</span>
+                            <span style="font-weight: bold; color: var(--primary-color);">${percentage}% (Chiffre ${theme.val})</span>
+                        </div>
+                        <div class="energy-track">
+                            <div class="energy-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // SVG Bar chart
+            const svgChartContainer = document.getElementById('svg-chart-container');
+            let maxCount = Math.max(...Object.values(calc.frequency));
+            if (maxCount === 0) maxCount = 1;
+
+            let barsSvg = `<svg viewBox="0 0 400 200" class="chart-svg">`;
+            for (let i = 0; i <= 4; i++) {
+                const y = 20 + i * 35;
+                const valLabel = Math.round(maxCount - (i * maxCount / 4));
+                barsSvg += `<line x1="30" y1="${y}" x2="380" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>`;
+                barsSvg += `<text x="10" y="${y + 4}" fill="var(--text-muted)" font-size="10">${valLabel}</text>`;
+            }
+
+            for (let i = 1; i <= 9; i++) {
+                const count = calc.frequency[i];
+                const height = (count / maxCount) * 140;
+                const x = 40 + (i - 1) * 36;
+                const y = 160 - height;
+                barsSvg += `
+                    <rect x="${x}" y="${y}" width="22" height="${height}" fill="url(#gradBar)" rx="4" />
+                    <text x="${x + 11}" y="180" fill="var(--text-main)" font-size="12" font-weight="bold" text-anchor="middle">${i}</text>
+                    <text x="${x + 11}" y="${y - 6}" fill="var(--primary-color)" font-size="10" font-weight="bold" text-anchor="middle">${count}</text>
+                `;
+            }
+
+            barsSvg += `
+                <defs>
+                    <linearGradient id="gradBar" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color: var(--secondary-color); stop-opacity:1" />
+                        <stop offset="100%" style="stop-color: var(--primary-color); stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>`;
+            svgChartContainer.innerHTML = barsSvg;
+
+            // Mission, forces & conseils
+            const coreLPInterp = getInterpretation(calc.lifePath, currentLang);
+            const adviceContent = document.getElementById('spiritual-advice-content');
+            adviceContent.innerHTML = `
+                <p style="margin-bottom: 16px;"><strong>${currentLang === 'fr' ? 'Votre Mission Spirituelle Principale :' : 'Ny Iraka lehibe ho anao eto an-tany :'}</strong> ${coreLPInterp.desc}</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+                    <div>
+                        <h5 style="color: var(--primary-color); font-weight: bold; margin-bottom: 8px;">💪 ${trans.strength}</h5>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">${coreLPInterp.strengths}</p>
+                    </div>
+                    <div>
+                        <h5 style="color: var(--secondary-color); font-weight: bold; margin-bottom: 8px;">⚠️ ${trans.challenges}</h5>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);">${coreLPInterp.challenges}</p>
+                    </div>
+                </div>
+            `;
+
+            // Pythagorean Grid (Table 3x3)
+            const pythGridBox = document.getElementById('pythagorean-grid-box');
+            pythGridBox.innerHTML = "";
+            const gridOrder = [3, 6, 9, 2, 5, 8, 1, 4, 7];
+
+            gridOrder.forEach(num => {
+                const count = calc.frequency[num] || 0;
+                const activeClass = count > 0 ? "grid-cell-active" : "";
+                pythGridBox.innerHTML += `
+                    <div class="grid-cell ${activeClass}">
+                        <span class="grid-cell-number">${num}</span>
+                        <span class="grid-cell-count">(${count})</span>
+                    </div>
+                `;
+            });
+
+            // Chance periods and gift guides
+            const lpYear = calc.personalYear;
+            const luckyData = luckyMonthsTable[lpYear] || { very: [1], fav: [2] };
+            
+            const luckyMonthsFr = luckyData.very.map(m => monthNamesFr[m - 1]).join(', ');
+            const favMonthsFr = luckyData.fav.map(m => monthNamesFr[m - 1]).join(', ');
+            const luckyMonthsMg = luckyData.very.map(m => monthNamesMg[m - 1]).join(', ');
+            const favMonthsMg = luckyData.fav.map(m => monthNamesMg[m - 1]).join(', ');
+
+            const currentMonthIdx = new Date().getMonth() + 1;
+            const currentPersonalMonth = reduceNumber(lpYear + currentMonthIdx, false);
+            const luckyDays = luckyDaysTable[currentPersonalMonth] || [1, 10, 19, 28];
+
+            const periodsChanceContent = document.getElementById('lucky-periods-content');
+            periodsChanceContent.innerHTML = `
+                <p><strong>${currentLang === 'fr' ? 'Année Personnelle active' : 'Taona Manokana mavitrika'} : ${lpYear}</strong></p>
+                <p style="margin-bottom: 12px;">🌟 <strong>${currentLang === 'fr' ? 'Mois TRÈS favorables :' : 'Volana tena mitondra vintana :'}</strong> ${currentLang === 'fr' ? luckyMonthsFr : luckyMonthsMg}</p>
+                <p style="margin-bottom: 12px;">📈 <strong>${currentLang === 'fr' ? 'Mois favorables :' : 'Volana mahafinaritra :'}</strong> ${currentLang === 'fr' ? favMonthsFr : favMonthsMg}</p>
+                <div style="background: var(--background); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-top: 16px;">
+                    <h5 style="font-weight: bold; margin-bottom: 4px;">📅 ${currentLang === 'fr' ? 'Pour le mois en cours' : 'Vintana ho an\'ity volana ity'} (Mois Pers. ${currentPersonalMonth})</h5>
+                    <p>${currentLang === 'fr' ? 'Vos jours les plus propices pour agir :' : 'Andro tena tsara hanatanterahana tetikasa :'} <strong>${luckyDays.join(', ')}</strong></p>
+                </div>
+            `;
+
+            const giftGuideContent = document.getElementById('gift-guide-content');
+            const userExpNumReduced = reduceNumber(calc.expressionNumber, false);
+            const exprGift = giftGuideTexts[currentLang][userExpNumReduced] || "---";
+            const yearGift = giftGuideTexts[currentLang][lpYear] || "---";
+
+            giftGuideContent.innerHTML = `
+                <div style="margin-bottom: 16px;">
+                    <p style="font-weight: bold; color: var(--primary-color);">💎 ${currentLang === 'fr' ? 'Selon votre Nombre d\'Expression' : 'Mifanaraka amin\'ny Fanehoanao'} (${calc.expressionNumber}) :</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">${exprGift}</p>
+                </div>
+                <div>
+                    <p style="font-weight: bold; color: var(--secondary-color);">🗓️ ${currentLang === 'fr' ? 'Selon votre Année Personnelle courante' : 'Mifanaraka amin\'ny Taona Manokananao'} (${lpYear}) :</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">${yearGift}</p>
+                </div>
+            `;
+
+            // Major realisations
+            const birthDate = new Date(data.dob);
+            const rDay = birthDate.getDate();
+            const rMonth = birthDate.getMonth() + 1;
+            const rYear = birthDate.getFullYear();
+
+            const rDayRed = reduceNumber(rDay, false);
+            const rMonthRed = reduceNumber(rMonth, false);
+            const rYearRed = reduceNumber(rYear, false);
+
+            const real1_caractere = reduceNumber(rDayRed + rMonthRed, true);
+            const real2_engagement = reduceNumber(rDayRed + rYearRed, true);
+            const real3_maitrise = reduceNumber(real1_caractere + real2_engagement, true);
+            const real4_bilan = reduceNumber(rMonthRed + rYearRed, true);
+
+            const lpReduced = reduceNumber(calc.lifePath, false);
+            const ageR1 = 36 - lpReduced;
+            const ageR2 = ageR1 + 9;
+            const ageR3 = ageR2 + 9;
+
+            const realContainer = document.getElementById('realisations-milestones-container');
+            realContainer.innerHTML = `
+                <div style="background: var(--background); padding: 12px; border-radius: var(--radius-sm); border-top: 4px solid var(--primary-color);">
+                    <div style="font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted);">1. Caractère (0 - ${ageR1} ans)</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary-color);">${real1_caractere}</div>
+                </div>
+                <div style="background: var(--background); padding: 12px; border-radius: var(--radius-sm); border-top: 4px solid var(--secondary-color);">
+                    <div style="font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted);">2. Engagement (${ageR1} - ${ageR2} ans)</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary-color);">${real2_engagement}</div>
+                </div>
+                <div style="background: var(--background); padding: 12px; border-radius: var(--radius-sm); border-top: 4px solid var(--primary-color);">
+                    <div style="font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted);">3. Maîtrise (${ageR2} - ${ageR3} ans)</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary-color);">${real3_maitrise}</div>
+                </div>
+                <div style="background: var(--background); padding: 12px; border-radius: var(--radius-sm); border-top: 4px solid var(--secondary-color);">
+                    <div style="font-size: 0.8rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted);">4. Bilan (${ageR3} ans +)</div>
+                    <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary-color);">${real4_bilan}</div>
+                </div>
+            `;
+
+            // Chronology timeline generator
+            const timelineContainer = document.getElementById('timeline-scroll-container');
+            timelineContainer.innerHTML = "";
+
+            for (let age = 0; age <= 100; age++) {
+                const birthYear = new Date(data.dob).getFullYear();
+                const predYear = birthYear + age;
+                const yrDayMonthSum = reduceNumber(new Date(data.dob).getDate(), false) + reduceNumber(new Date(data.dob).getMonth() + 1, false);
+                const currentAgeYearVibe = reduceNumber(yrDayMonthSum + reduceNumber(predYear, false), true);
+
+                const interpAge = getInterpretation(currentAgeYearVibe, currentLang);
+
+                timelineContainer.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="timeline-age">${age} ${trans.years}</div>
+                        <div class="timeline-details">
+                            <h4 style="color: var(--primary-color);">${predYear} &bull; ${trans.personalYear} ${currentAgeYearVibe}</h4>
+                            <p style="font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">${interpAge.title}</p>
+                            <p>${interpAge.desc.substring(0, 120)}...</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+
+    <!-- =========================================================================
+         16. MODULE BUSINESS ET COMPATIBILITE DES PROJETS (Pages 6-7)
+         ========================================================================= -->
+    <script>
+        function handleBusinessSubmit(e) {
+            e.preventDefault();
+            const bizName = document.getElementById('biz-name').value;
+            const bizDobStr = document.getElementById('biz-dob').value;
+
+            if (!bizName || !bizDobStr) return;
+
+            const cleanBiz = cleanString(bizName);
+            const bizDate = new Date(bizDobStr);
+            const day = bizDate.getDate();
+            const month = bizDate.getMonth() + 1;
+            const year = bizDate.getFullYear();
+
+            // 1. Idéal du Projet
+            let idealSum = 0;
+            for (let char of cleanBiz) {
+                if (vowels.includes(char) && letterValues[char]) {
+                    idealSum += letterValues[char];
+                }
+            }
+            const idealNumber = reduceNumber(idealSum, true);
+
+            // 2. Concret du Projet
+            let concretSum = 0;
+            for (let char of cleanBiz) {
+                if (!vowels.includes(char) && letterValues[char]) {
+                    concretSum += letterValues[char];
+                }
+            }
+            const concretNumber = reduceNumber(concretSum, true);
+
+            // 3. Chemin de l'Entreprise
+            const dayRed = reduceNumber(day, false);
+            const monthRed = reduceNumber(month, false);
+            const yearRed = reduceNumber(year, false);
+            const pathNumber = reduceNumber(dayRed + monthRed + yearRed, true);
+
+            const demarrage = reduceNumber(monthRed + dayRed, true);
+
+            const bizContainer = document.getElementById('biz-numbers-container');
+            bizContainer.innerHTML = `
+                <div class="number-card">
+                    <div class="num-card-title">${currentLang === 'fr' ? 'Idéal (Ambition)' : 'Iraka / Idéal'}</div>
+                    <div class="num-card-value">${idealNumber}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">${currentLang === 'fr' ? 'Ambitions profonds du concepteur, créativité.' : 'Ny faniriana lalina sy ny saina mamorona.'}</div>
+                </div>
+                <div class="number-card">
+                    <div class="num-card-title">${currentLang === 'fr' ? 'Concret (Positionnement)' : 'Zavatra azo tsapain-tanana'}</div>
+                    <div class="num-card-value">${concretNumber}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">${currentLang === 'fr' ? 'Gestion, marketing, potentiel commercial.' : 'Fitantanana sy varotra ary fitadiavam-bola.'}</div>
+                </div>
+                <div class="number-card">
+                    <div class="num-card-title">${currentLang === 'fr' ? 'Chemin de l\'Entreprise' : 'Lalan-tsain\'ny Orinasa'}</div>
+                    <div class="num-card-value">${pathNumber}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">${currentLang === 'fr' ? 'Force d\'évolution globale du projet.' : 'Herin\'ny fivoarana ankapoben\'ny tetikasa.'}</div>
+                </div>
+                <div class="number-card">
+                    <div class="num-card-title">${currentLang === 'fr' ? 'Démarrage & Fondations' : 'Fototra sy Fanombohana'}</div>
+                    <div class="num-card-value">${demarrage}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">${currentLang === 'fr' ? 'Capacité de mise en route du concept.' : 'Hery enti-manomboka ny asa.'}</div>
+                </div>
+            `;
+
+            let compText = "";
+            if (currentResultData) {
+                const userLP = reduceNumber(currentResultData.calculations.lifePath, false);
+                const bizPathRed = reduceNumber(pathNumber, false);
+                let harmonyOk = false;
+                if (harmonyMatrix[userLP]) {
+                    harmonyOk = harmonyMatrix[userLP].accords.includes(bizPathRed);
+                }
+
+                compText = currentLang === 'fr'
+                    ? `Le Chemin du projet est le Chiffre ${pathNumber}. Par rapport à votre propre Chemin de Vie (${currentResultData.calculations.lifePath}), ${harmonyOk ? "il y a un excellent accord vibratoire pour la réussite de cette entreprise." : "il est possible de devoir déployer des efforts d'adaptation accrus pour harmoniser le projet."}`
+                    : `Ny lalan\'ny tetikasa dia ${pathNumber}. Mifanaraka amin\'ny Lalan-tsainao (${currentResultData.calculations.lifePath}) : ${harmonyOk ? "tena tsara dia tsara ny hovitr\'ireo hery roa ireo hahazoana fahombiazana." : "mila ezaka sy fampifanarahana fanampiny mba handeha tsara ny orinasa."}`;
+            } else {
+                compText = currentLang === 'fr' 
+                    ? "Pour une analyse de concordance optimale, veuillez d'abord créer un profil personnel à l'aide de l'onglet d'Analyse."
+                    : "Raha te-hahita ny fampifanarahana tsara indrindra ianao, mamorona mombamomba anao aloha ao amin'ny tabilao Analysis.";
+            }
+
+            document.getElementById('biz-evaluation-text').innerText = compText;
+            document.getElementById('business-results').style.display = 'block';
+        }
+    </script>
+
+    <!-- =========================================================================
+         17. GESTION DES MODALS, HISTORIQUE ET PRE-FLIGHT SYSTEM
+         ========================================================================= -->
+    <script>
+        function openDetailedModal(title, num) {
+            const trans = translations[currentLang];
+            const interp = getInterpretation(num, currentLang);
+
+            document.getElementById('modal-title').innerText = `${title} : Chiffre ${num}`;
+            const body = document.getElementById('modal-body-content');
+
+            body.innerHTML = `
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div style="font-size: 4rem; font-weight: 900; color: var(--primary-color); line-height: 1;">${num}</div>
+                    <div style="font-size: 1.25rem; font-weight: bold; color: var(--text-main); margin-top: 8px;">${interp.title}</div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-main); font-style: italic;">${interp.desc}</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+                    <div style="background: var(--background); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                        <h4 style="color: var(--primary-color); font-weight: bold; margin-bottom: 8px;">💪 ${trans.strength}</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">${interp.strengths}</p>
+                    </div>
+                    <div style="background: var(--background); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                        <h4 style="color: var(--secondary-color); font-weight: bold; margin-bottom: 8px;">⚠️ ${trans.challenges}</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">${interp.challenges}</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">🎨 ${trans.talents}</h4>
+                    <p style="color: var(--text-main);">${interp.talents}</p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">❤️ ${trans.loveLife}</h4>
+                    <p style="color: var(--text-main);">${interp.love}</p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">💼 ${trans.workBusiness}</h4>
+                    <p style="color: var(--text-main);">${interp.work}</p>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">✨ ${trans.spiritualDev}</h4>
+                    <p style="color: var(--text-main);">${interp.spiritual}</p>
+                </div>
+
+                <div style="background: rgba(99, 102, 241, 0.05); border-left: 4px solid var(--primary-color); padding: 16px; border-radius: 4px; font-style: italic; margin-top: 32px;">
+                    <strong>${trans.quote} :</strong> ${interp.quote}
+                </div>
+            `;
+
+            document.getElementById('details-modal').style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').style.display = "none";
+        }
+
+        function closeModalOnOuter(e) {
+            if (e.target.className === 'modal') {
+                closeModal();
+            }
+        }
+
+        function saveToHistory(record) {
+            let history = JSON.parse(safeStorage.getItem('num_mada_history')) || [];
+            history = history.filter(item => !(item.name.toLowerCase() === record.name.toLowerCase() && item.dob === record.dob));
+            
+            history.unshift(record);
+            safeStorage.setItem('num_mada_history', JSON.stringify(history));
+            renderHistoryList();
+        }
+
+        function toggleFavorite(id, event) {
+            if (event) event.stopPropagation();
+            let favorites = JSON.parse(safeStorage.getItem('num_mada_favorites')) || [];
+
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+            } else {
+                favorites.push(id);
+            }
+
+            safeStorage.setItem('num_mada_favorites', JSON.stringify(favorites));
+            renderHistoryList();
+        }
+
+        function deleteHistoryItem(id, event) {
+            if (event) event.stopPropagation();
+            let history = JSON.parse(safeStorage.getItem('num_mada_history')) || [];
+            history = history.filter(item => item.id !== id);
+            safeStorage.setItem('num_mada_history', JSON.stringify(history));
+
+            let favorites = JSON.parse(safeStorage.getItem('num_mada_favorites')) || [];
+            favorites = favorites.filter(favId => favId !== id);
+            safeStorage.setItem('num_mada_favorites', JSON.stringify(favorites));
+
+            renderHistoryList();
+        }
+
+        async function clearAllHistory() {
+            const confirmed = await showConfirm(
+                currentLang === 'fr' ? "Voulez-vous vraiment effacer tout votre historique ?" : "Tena te-hamafa ny tantara rehetra ve ianao ?",
+                currentLang === 'fr' ? "Effacer l'historique" : "Fafao ny tantara"
+            );
+            if (confirmed) {
+                safeStorage.removeItem('num_mada_history');
+                safeStorage.removeItem('num_mada_favorites');
+                renderHistoryList();
+                showToast(currentLang === 'fr' ? "Historique effacé" : "Voafafa ny tantara", "🗑️");
+            }
+        }
+
+        function loadHistoryItem(id) {
+            const history = JSON.parse(safeStorage.getItem('num_mada_history')) || [];
+            const record = history.find(item => item.id === id);
+            if (record) {
+                currentResultData = record;
+                renderReport(record);
+                showView('report-view');
+            }
+        }
+
+        function renderHistoryList() {
+            const grid = document.getElementById('history-records-grid');
+            grid.innerHTML = "";
+
+            const history = JSON.parse(safeStorage.getItem('num_mada_history')) || [];
+            const favorites = JSON.parse(safeStorage.getItem('num_mada_favorites')) || [];
+            const searchQuery = document.getElementById('history-search').value.toLowerCase();
+
+            const filteredHistory = history.filter(item => item.name.toLowerCase().includes(searchQuery));
+
+            if (filteredHistory.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 48px;">${translations[currentLang].emptyHistory}</div>`;
+                return;
+            }
+
+            filteredHistory.forEach(item => {
+                const isFav = favorites.includes(item.id);
+                const starClass = isFav ? "active" : "";
+                const dateText = new Date(item.dob).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'mg-MG');
+                
+                const card = document.createElement('div');
+                card.className = "history-card";
+                card.onclick = () => loadHistoryItem(item.id);
+                card.innerHTML = `
+                    <svg class="fav-star ${starClass}" onclick="toggleFavorite('${item.id}', event)" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="report-avatar" style="width: 48px; height: 48px; font-size: 1.25rem; pointer-events: none;">
+                            ${item.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h4 style="font-weight: bold; font-size: 1.1rem; line-height: 1.2;">${item.name}</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">${dateText}</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted);">
+                        <strong>Chemin de Vie :</strong> Chiffre ${item.calculations.lifePath}
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);">
+                        <button class="btn btn-secondary" style="flex: 1; padding: 6px; font-size: 0.8rem;" onclick="loadHistoryItem('${item.id}')">Ouvrir</button>
+                        <button class="btn" style="background-color: #ef4444; color: white; padding: 6px;" onclick="deleteHistoryItem('${item.id}', event)">Supprimer</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    </script>
+
+    <!-- =========================================================================
+         18. FONCTIONNALITES D'EXPORT TEXTE ET ROUTAGE DE L'APPLI
+         ========================================================================= -->
+    <script>
+        function generateReportText(data) {
+            const calc = data.calculations;
+            const trans = translations[currentLang];
+            
+            let text = `========================================\n`;
+            text += `      NUMERO MADA - RAPPORT NUMEROLOGIQUE\n`;
+            text += `========================================\n\n`;
+            text += `Nom Complet : ${data.name}\n`;
+            text += `Date de Naissance : ${data.dob}\n`;
+            if (data.pob) text += `Lieu de Naissance : ${data.pob}\n`;
+            text += `\n----------------------------------------\n`;
+            text += `CHIFFRES FONDAMENTAUX :\n`;
+            text += `----------------------------------------\n`;
+            text += `Chemin de Vie : Chiffre ${calc.lifePath}\n`;
+            text += `Nombre d'Expression : Chiffre ${calc.expressionNumber}\n`;
+            text += `Élan Spirituel : Chiffre ${calc.soulUrgeNumber}\n`;
+            text += `Moi Intime / Personnalité : Chiffre ${calc.personalityNumber}\n`;
+            text += `Nombre de Maturité : Chiffre ${calc.maturityNumber}\n`;
+            text += `Jour de Naissance : Chiffre ${calc.birthdayNumber}\n`;
+            text += `\n----------------------------------------\n`;
+            text += `AVERTISSEMENT REGLEMENTAIRE :\n`;
+            text += `----------------------------------------\n`;
+            text += `${trans.disclaimer}\n`;
+            
+            return text;
+        }
+
+        function exportReport(format) {
+            if (!currentResultData) return;
+
+            const textContent = generateReportText(currentResultData);
+            let blob;
+            let filename = `Numero_Mada_Rapport_${currentResultData.name.replace(/\s+/g, '_')}`;
+
+            if (format === 'txt') {
+                blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+                filename += '.txt';
+            } else if (format === 'json') {
+                blob = new Blob([JSON.stringify(currentResultData, null, 2)], { type: 'application/json;charset=utf-8' });
+                filename += '.json';
+            } else if (format === 'html') {
+                const htmlTemplate = `
+                    <!DOCTYPE html>
+                    <html lang="fr">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Rapport - NUMERO MADA</title>
+                        <style>
+                            body { font-family: sans-serif; padding: 40px; color: #333; line-height: 1.6; }
+                            h1 { color: #4f46e5; border-bottom: 2px solid #4f46e5; padding-bottom: 10px; }
+                            .meta { background: #f3f4f6; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+                            .warn { font-size: 0.85em; color: #666; background: #fffbeb; padding: 12px; border-left: 4px solid #f59e0b; margin-top: 40px; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>NUMERO MADA - Rapport d'Analyse</h1>
+                        <div class="meta">
+                            <strong>Nom :</strong> ${currentResultData.name}<br>
+                            <strong>Date de Naissance :</strong> ${currentResultData.dob}
+                        </div>
+                        <pre>${textContent}</pre>
+                    </body>
+                    </html>
+                `;
+                blob = new Blob([htmlTemplate], { type: 'text/html;charset=utf-8' });
+                filename += '.html';
+            }
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(currentLang === 'fr' ? "Fichier d'export téléchargé !" : "Nahatomboka ny fampidinana !", "📥");
+        }
+
+        function shareReport(type) {
+            if (!currentResultData) return;
+
+            const text = generateReportText(currentResultData);
+            const encodedText = encodeURIComponent(text);
+
+            if (type === 'copy') {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(currentLang === 'fr' ? 'Rapport copié dans le presse-papiers !' : 'Kopitina soa aman-tsara ny tatitra !', '📋');
+                } catch (err) {
+                    console.error('Erreur de copie', err);
+                }
+                document.body.removeChild(textarea);
+            } else if (type === 'wa') {
+                window.open(`https://api.whatsapp.com/send?text=${encodedText}`, '_blank');
+            }
+        }
+
+        function showView(viewId) {
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(event, tabId) {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabPanes.forEach(pane => pane.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            document.getElementById('settings-theme-select').value = theme;
+            safeStorage.setItem('num_mada_theme', theme);
+            
+            const btn = document.getElementById('theme-toggle-btn');
+            if (theme === 'dark') {
+                btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+            } else {
+                btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+            }
+        }
+
+        function setFont(font) {
+            document.body.setAttribute('data-font', font);
+            document.getElementById('settings-font-select').value = font;
+            safeStorage.setItem('num_mada_font', font);
+        }
+
+        function setTextSize(size) {
+            document.body.setAttribute('data-size', size);
+            document.getElementById('settings-size-select').value = size;
+            safeStorage.setItem('num_mada_size', size);
+        }
+
+        async function resetAppSettings() {
+            const confirmed = await showConfirm(
+                currentLang === 'fr' ? "Réinitialiser tous les paramètres et effacer l'historique ?" : "Te-hamafa ny fikirana sy ny tantara rehetra ve ianao ?",
+                currentLang === 'fr' ? "Réinitialisation" : "Famerenana amin'ny voalohany"
+            );
+            if (confirmed) {
+                safeStorage.clear();
+                showToast(currentLang === 'fr' ? "L'application a été réinitialisée." : "Voafafa avokoa ny fikirana rehetra.", "🔄");
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            }
+        }
+
+        window.onload = function() {
+            const savedLang = safeStorage.getItem('num_mada_lang') || 'fr';
+            changeLanguage(savedLang);
+
+            const savedTheme = safeStorage.getItem('num_mada_theme') || 'light';
+            setTheme(savedTheme);
+
+            const savedFont = safeStorage.getItem('num_mada_font') || 'sans';
+            setFont(savedFont);
+
+            const savedSize = safeStorage.getItem('num_mada_size') || 'medium';
+            setTextSize(savedSize);
+
+            renderHistoryList();
+        };
+    </script>
+</body>
+</html>
